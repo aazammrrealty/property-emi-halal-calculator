@@ -4,54 +4,59 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-title" content="Property EMI & Halal" />
-  <meta name="theme-color" content="#0F1F38" />
-  <meta name="description" content="India Real Estate Bank EMI Calculator with SBI reference interest rates, tenure in months, buyer age eligibility, and Interest-Free / Halal payment options." />
-  <link rel="icon" type="image/png" href="logo.png" />
-  <link rel="apple-touch-icon" href="logo.png" />
-  <title>India Property EMI &amp; Halal Calculator | Aazam MR Realty</title>
+  <meta name="mobile-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Aazam MR EMI" />
+  <meta name="theme-color" content="#EA580C" />
+  <meta name="description" content="India Real Estate Bank EMI Calculator with SBI reference interest rates, tenure in months, income & age eligibility, and Interest-Free / Halal payment options." />
+  <link rel="icon" type="image/png" href="logo.png?v=2" />
+  <link rel="apple-touch-icon" href="logo.png?v=2" />
+  <title>EMI &amp; Halal Payment Calculator | Aazam MR Realty</title>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
     :root {
-      --background: #F4F6FA;
+      --background: #FFF7ED;
       --card: #FFFFFF;
-      --border: #DCE3EE;
-      --foreground: #0F1F38;
-      --muted-foreground: #5B6B82;
-      --code-foreground: #1B3258;
-      --primary: #0F1F38;
+      --surface: #FFFBF7;
+      --border: #FED7AA;
+      --foreground: #1C1917;
+      --muted-foreground: #57534E;
+      --code-foreground: #9A3412;
+      --primary: #EA580C;
       --primary-foreground: #FFFFFF;
-      --accent: #B88B2E;
-      --link: #1D4ED8;
-      --success: #0E9F6E;
+      --accent: #F97316;
+      --link: #C2410C;
+      --success: #15803D;
       --warning: #D97706;
       --error: #DC2626;
-      --chart-1: #0F1F38;
+      --chart-1: #EA580C;
+      --chart-2: #1E293B;
     }
     @media (prefers-color-scheme: dark) {
       :root {
-        --background: #0B1220;
-        --card: #131E33;
-        --border: #243552;
-        --foreground: #F1F5F9;
-        --muted-foreground: #94A3B8;
-        --code-foreground: #E2E8F0;
-        --primary: #3B82F6;
+        --background: #140C08;
+        --card: #1F140E;
+        --surface: #281A12;
+        --border: #4A2B18;
+        --foreground: #FAF5F0;
+        --muted-foreground: #C2B5AC;
+        --code-foreground: #FDBA74;
+        --primary: #F97316;
         --primary-foreground: #FFFFFF;
-        --accent: #D9B35C;
-        --link: #60A5FA;
-        --success: #34D399;
+        --accent: #FB923C;
+        --link: #FDBA74;
+        --success: #22C55E;
         --warning: #FBBF24;
         --error: #F87171;
-        --chart-1: #3B82F6;
+        --chart-1: #F97316;
+        --chart-2: #64748B;
       }
     }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
     }
     input[type="range"] {
-      height: 6px;
+      height: 7px;
       border-radius: 9999px;
       cursor: pointer;
     }
@@ -59,10 +64,10 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     @media (max-width: 420px) {
-      .kpi-big { font-size: 1.55rem; line-height: 2rem; }
+      .kpi-big { font-size: 1.85rem; line-height: 2.25rem; }
     }
     @media (min-width: 421px) {
-      .kpi-big { font-size: 1.85rem; line-height: 2.25rem; }
+      .kpi-big { font-size: 2.25rem; line-height: 2.65rem; }
     }
     .fade-in { animation: fadeIn 0.2s ease-out; }
     @keyframes fadeIn {
@@ -72,148 +77,148 @@
   </style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
-  <div class="max-w-3xl mx-auto px-3 sm:px-5 py-4 sm:py-6 space-y-4">
+  <div class="max-w-3xl mx-auto px-3.5 sm:px-5 py-4 sm:py-6 space-y-4">
 
-    <!-- Header -->
-    <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3.5 sm:p-4">
+    <!-- Header (Orange & White Branded) -->
+    <header class="bg-[var(--card)] border border-[var(--border)] border-t-4 border-t-[var(--primary)] rounded-2xl p-4 sm:p-5 shadow-sm">
       <div class="flex items-center justify-between gap-3">
         <div class="min-w-0 flex-1">
-          <div class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
+          <div class="text-xs sm:text-sm font-bold uppercase tracking-wider text-[var(--primary)]">
             India Real Estate Financing &bull; Aazam MR
           </div>
-          <h1 class="text-base sm:text-xl font-bold mt-0.5 text-[var(--foreground)] leading-tight">
+          <h1 class="text-xl sm:text-2xl font-extrabold mt-0.5 text-[var(--foreground)] leading-tight">
             EMI &amp; Halal Payment Calculator
           </h1>
-          <p class="text-xs text-[var(--muted-foreground)] mt-1 leading-snug">
-            Calculate accurate SBI bank EMIs using interest rate, exact months, and buyer age &mdash; plus Shariah-compliant plans.
+          <p class="text-sm sm:text-base text-[var(--muted-foreground)] mt-1 leading-snug">
+            Calculate accurate SBI bank EMIs, check income &amp; age eligibility, plus Shariah-compliant plans.
           </p>
         </div>
-        <img src="logo.png" alt="Aazam MR Realty Logo"
-             class="w-16 h-16 sm:w-20 sm:h-20 rounded-full object-cover bg-white shrink-0" />
+        <img src="logo.png?v=2" alt="Aazam MR Realty Logo"
+             class="w-16 h-16 sm:w-20 sm:h-20 rounded-full object-cover bg-white shrink-0 shadow-sm" />
       </div>
 
       <!-- Daily SBI Reference Strip -->
-      <div class="mt-2.5 pt-2.5 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2 text-xs">
-        <div class="text-[var(--muted-foreground)] flex items-center gap-1.5">
+      <div class="mt-3 pt-3 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2 text-sm">
+        <div class="text-[var(--muted-foreground)] flex items-center gap-2 flex-wrap">
           <span>Verified ref:</span>
-          <span id="rate-date-label" class="font-semibold text-[var(--foreground)]">15 Dec 2026</span>
+          <span id="rate-date-label" class="font-bold text-[var(--foreground)]">15 Dec 2026</span>
           <button
             id="btn-rate-drawer"
             type="button"
-            class="ml-1 text-[11px] font-semibold px-2 py-0.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-[var(--foreground)] transition inline-flex items-center gap-1"
+            class="text-xs sm:text-sm font-bold px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--primary)] text-[var(--foreground)] transition inline-flex items-center gap-1.5"
             aria-expanded="false"
           >
             <span>SBI Rates</span>
             <span id="rate-badge" class="font-mono tabular-nums text-[var(--primary)]">8.00%</span>
           </button>
         </div>
-        <div class="flex items-center gap-3">
+        <div class="flex items-center gap-3.5">
           <a href="https://homeloans.sbi/" target="_blank" rel="noopener noreferrer"
-             class="font-semibold text-[var(--link)] hover:underline">
+             class="font-bold text-[var(--link)] hover:underline">
             homeloans.sbi &#8599;
           </a>
           <a href="https://sbi.co.in/web/interest-rates/interest-rates/loan-schemes-interest-rates" target="_blank" rel="noopener noreferrer"
-             class="font-semibold text-[var(--link)] hover:underline">
-            sbi.co.in Rates &#8599;
+             class="font-bold text-[var(--link)] hover:underline">
+            sbi.co.in &#8599;
           </a>
         </div>
       </div>
 
       <!-- Collapsible Daily SBI Rate Sync & Editor -->
       <div id="rate-drawer" class="hidden mt-3 pt-3 border-t border-[var(--border)] space-y-3 fade-in">
-        <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
-          Browser security prevents a standalone mobile web page from automatically scraping <code class="text-[var(--code-foreground)]">sbi.co.in</code> in the background. Open the official SBI link above to check today&rsquo;s rate, then update any preset below &mdash; it saves automatically on your device.
+        <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">
+          Open the official SBI link above to check today&rsquo;s rate, then update any preset below &mdash; it saves automatically on your device.
         </p>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
-          <label class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)]">
-            <span class="text-[var(--muted-foreground)]">Home Loan (Regular)</span>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm">
+          <label class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-[var(--surface)] border border-[var(--border)]">
+            <span class="text-[var(--muted-foreground)] font-medium">Home Loan (Regular)</span>
             <span class="flex items-center gap-1">
-              <input id="cfg-home" type="number" step="0.05" min="5" max="18" class="w-16 text-right font-mono font-semibold bg-[var(--card)] border border-[var(--border)] rounded-lg px-1.5 py-1 text-[var(--foreground)]" />
+              <input id="cfg-home" type="number" step="0.05" min="5" max="18" class="w-20 text-right text-base font-mono font-bold bg-[var(--card)] border border-[var(--border)] rounded-lg px-2 py-1 text-[var(--foreground)]" />
               <span>%</span>
             </span>
           </label>
-          <label class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)]">
-            <span class="text-[var(--muted-foreground)]">MaxGain (Overdraft)</span>
+          <label class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-[var(--surface)] border border-[var(--border)]">
+            <span class="text-[var(--muted-foreground)] font-medium">MaxGain (Overdraft)</span>
             <span class="flex items-center gap-1">
-              <input id="cfg-maxgain" type="number" step="0.05" min="5" max="18" class="w-16 text-right font-mono font-semibold bg-[var(--card)] border border-[var(--border)] rounded-lg px-1.5 py-1 text-[var(--foreground)]" />
+              <input id="cfg-maxgain" type="number" step="0.05" min="5" max="18" class="w-20 text-right text-base font-mono font-bold bg-[var(--card)] border border-[var(--border)] rounded-lg px-2 py-1 text-[var(--foreground)]" />
               <span>%</span>
             </span>
           </label>
-          <label class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)]">
-            <span class="text-[var(--muted-foreground)]">Loan Against Property</span>
+          <label class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-[var(--surface)] border border-[var(--border)]">
+            <span class="text-[var(--muted-foreground)] font-medium">Loan Against Property</span>
             <span class="flex items-center gap-1">
-              <input id="cfg-lap" type="number" step="0.05" min="6" max="20" class="w-16 text-right font-mono font-semibold bg-[var(--card)] border border-[var(--border)] rounded-lg px-1.5 py-1 text-[var(--foreground)]" />
+              <input id="cfg-lap" type="number" step="0.05" min="6" max="20" class="w-20 text-right text-base font-mono font-bold bg-[var(--card)] border border-[var(--border)] rounded-lg px-2 py-1 text-[var(--foreground)]" />
               <span>%</span>
             </span>
           </label>
-          <label class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)]">
-            <span class="text-[var(--muted-foreground)]">Commercial Property</span>
+          <label class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-[var(--surface)] border border-[var(--border)]">
+            <span class="text-[var(--muted-foreground)] font-medium">Commercial Property</span>
             <span class="flex items-center gap-1">
-              <input id="cfg-cre" type="number" step="0.05" min="6" max="20" class="w-16 text-right font-mono font-semibold bg-[var(--card)] border border-[var(--border)] rounded-lg px-1.5 py-1 text-[var(--foreground)]" />
+              <input id="cfg-cre" type="number" step="0.05" min="6" max="20" class="w-20 text-right text-base font-mono font-bold bg-[var(--card)] border border-[var(--border)] rounded-lg px-2 py-1 text-[var(--foreground)]" />
               <span>%</span>
             </span>
           </label>
         </div>
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <span class="text-xs text-[var(--muted-foreground)]">Dec 2026 baseline: Home 8.00&ndash;9.30% &bull; LAP 9.70&ndash;11.25% &bull; 1-Yr MCLR 8.65%</span>
+          <span class="text-sm text-[var(--muted-foreground)]">Dec 2026 baseline: Home 8.00&ndash;9.30% &bull; LAP 9.70&ndash;11.25%</span>
           <div class="flex items-center gap-2">
-            <button id="btn-reset-rates" type="button" class="text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">Reset</button>
-            <button id="btn-save-rates" type="button" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)]">Save Today&rsquo;s Rates</button>
+            <button id="btn-reset-rates" type="button" class="text-sm font-medium px-3 py-1.5 rounded-lg border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">Reset</button>
+            <button id="btn-save-rates" type="button" class="text-sm font-bold px-3.5 py-1.5 rounded-lg bg-[var(--primary)] text-white">Save Today&rsquo;s Rates</button>
           </div>
         </div>
       </div>
     </header>
 
-    <!-- Generic Property Presets -->
+    <!-- Quick Property Presets -->
     <section class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" aria-label="Quick property presets">
-      <span class="text-xs font-semibold text-[var(--muted-foreground)] shrink-0">Quick Presets:</span>
-      <button type="button" data-preset="home50l" class="preset-btn text-xs font-medium px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] whitespace-nowrap transition">
+      <span class="text-sm font-bold text-[var(--muted-foreground)] shrink-0">Presets:</span>
+      <button type="button" data-preset="home50l" class="preset-btn text-sm font-semibold px-3.5 py-2 rounded-full border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] whitespace-nowrap transition">
         ₹50 L Home
       </button>
-      <button type="button" data-preset="home1cr" class="preset-btn text-xs font-medium px-3 py-1.5 rounded-full border border-[var(--primary)] bg-[var(--card)] text-[var(--primary)] whitespace-nowrap transition">
+      <button type="button" data-preset="home1cr" class="preset-btn text-sm font-semibold px-3.5 py-2 rounded-full border border-[var(--primary)] bg-[var(--card)] text-[var(--primary)] whitespace-nowrap transition">
         ₹1 Cr Flat
       </button>
-      <button type="button" data-preset="prop2cr" class="preset-btn text-xs font-medium px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] whitespace-nowrap transition">
+      <button type="button" data-preset="prop2cr" class="preset-btn text-sm font-semibold px-3.5 py-2 rounded-full border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] whitespace-nowrap transition">
         ₹2 Cr Property
       </button>
-      <button type="button" data-preset="comm5cr" class="preset-btn text-xs font-medium px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] whitespace-nowrap transition">
+      <button type="button" data-preset="comm5cr" class="preset-btn text-sm font-semibold px-3.5 py-2 rounded-full border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] whitespace-nowrap transition">
         ₹5 Cr Commercial
       </button>
     </section>
 
     <!-- Main Mode Tabs -->
-    <nav class="flex gap-1.5 p-1 rounded-2xl bg-[var(--card)] border border-[var(--border)] overflow-x-auto no-scrollbar" role="tablist">
+    <nav class="flex gap-1.5 p-1.5 rounded-2xl bg-[var(--card)] border border-[var(--border)] overflow-x-auto no-scrollbar shadow-sm" role="tablist">
       <button type="button" role="tab" data-tab="bank" aria-selected="true"
-              class="tab-btn flex-1 min-w-[105px] text-xs sm:text-sm font-semibold py-2.5 px-3 rounded-xl whitespace-nowrap bg-[var(--primary)] text-white transition">
+              class="tab-btn flex-1 min-w-[115px] text-sm sm:text-base font-bold py-2.5 px-3 rounded-xl whitespace-nowrap bg-[var(--primary)] text-white transition">
         SBI Bank EMI
       </button>
       <button type="button" role="tab" data-tab="halal" aria-selected="false"
-              class="tab-btn flex-1 min-w-[125px] text-xs sm:text-sm font-semibold py-2.5 px-3 rounded-xl whitespace-nowrap text-[var(--muted-foreground)] transition">
+              class="tab-btn flex-1 min-w-[135px] text-sm sm:text-base font-bold py-2.5 px-3 rounded-xl whitespace-nowrap text-[var(--muted-foreground)] transition">
         Halal / Interest-Free
       </button>
       <button type="button" role="tab" data-tab="compare" aria-selected="false"
-              class="tab-btn flex-1 min-w-[100px] text-xs sm:text-sm font-semibold py-2.5 px-3 rounded-xl whitespace-nowrap text-[var(--muted-foreground)] transition">
+              class="tab-btn flex-1 min-w-[110px] text-sm sm:text-base font-bold py-2.5 px-3 rounded-xl whitespace-nowrap text-[var(--muted-foreground)] transition">
         Compare Both
       </button>
     </nav>
 
-    <!-- Shared Core Calculator Inputs (Price, Down Payment, Interest, Months, Buyer Age) -->
-    <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4">
+    <!-- Shared Core Calculator Inputs -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4 shadow-sm">
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <!-- Property Value -->
         <div class="space-y-1.5">
-          <div class="flex items-center justify-between text-xs">
-            <label for="inp-price" class="font-semibold text-[var(--foreground)]">Property Price (All-In)</label>
-            <span id="lbl-price-short" class="font-mono font-bold text-[var(--primary)] tabular-nums">₹1.00 Cr</span>
+          <div class="flex items-center justify-between text-sm">
+            <label for="inp-price" class="font-bold text-[var(--foreground)]">Property Price (All-In)</label>
+            <span id="lbl-price-short" class="font-mono font-extrabold text-[var(--primary)] tabular-nums">₹1.00 Cr</span>
           </div>
-          <div class="flex items-center gap-2 bg-[var(--background)] border border-[var(--border)] rounded-xl px-3 py-2">
-            <span class="text-sm font-semibold text-[var(--muted-foreground)]">₹</span>
+          <div class="flex items-center gap-2 bg-[var(--surface)] border border-[var(--border)] rounded-xl px-3.5 py-2.5 focus-within:border-[var(--primary)]">
+            <span class="text-base font-bold text-[var(--muted-foreground)]">₹</span>
             <input id="inp-price" type="number" min="100000" max="1000000000" step="100000" value="10000000"
-                   class="w-full bg-transparent text-sm font-mono font-semibold text-[var(--foreground)] outline-none tabular-nums" />
+                   class="w-full bg-transparent text-base sm:text-lg font-mono font-bold text-[var(--foreground)] outline-none tabular-nums" />
           </div>
           <input id="rng-price" type="range" min="1000000" max="200000000" step="500000" value="10000000"
                  class="w-full accent-[var(--primary)]" />
-          <div class="flex justify-between text-xs text-[var(--muted-foreground)]">
+          <div class="flex justify-between text-xs sm:text-sm text-[var(--muted-foreground)]">
             <span>₹10 L</span>
             <span>₹20 Cr</span>
           </div>
@@ -221,94 +226,105 @@
 
         <!-- Down Payment % -->
         <div class="space-y-1.5">
-          <div class="flex items-center justify-between text-xs">
-            <label for="inp-down-pct" class="font-semibold text-[var(--foreground)]">Down Payment / Margin</label>
-            <span id="lbl-down-amt" class="font-mono font-bold text-[var(--foreground)] tabular-nums">₹20.00 L (20%)</span>
+          <div class="flex items-center justify-between text-sm">
+            <label for="inp-down-pct" class="font-bold text-[var(--foreground)]">Down Payment / Margin</label>
+            <span id="lbl-down-amt" class="font-mono font-extrabold text-[var(--foreground)] tabular-nums">₹20.00 L (20%)</span>
           </div>
-          <div class="flex items-center gap-2 bg-[var(--background)] border border-[var(--border)] rounded-xl px-3 py-2">
+          <div class="flex items-center gap-2 bg-[var(--surface)] border border-[var(--border)] rounded-xl px-3.5 py-2.5 focus-within:border-[var(--primary)]">
             <input id="inp-down-pct" type="number" min="0" max="90" step="1" value="20"
-                   class="w-full bg-transparent text-sm font-mono font-semibold text-[var(--foreground)] outline-none tabular-nums" />
-            <span class="text-sm font-semibold text-[var(--muted-foreground)]">%</span>
+                   class="w-full bg-transparent text-base sm:text-lg font-mono font-bold text-[var(--foreground)] outline-none tabular-nums" />
+            <span class="text-base font-bold text-[var(--muted-foreground)]">%</span>
           </div>
           <input id="rng-down-pct" type="range" min="10" max="80" step="1" value="20"
                  class="w-full accent-[var(--primary)]" />
-          <div class="flex justify-between text-xs text-[var(--muted-foreground)]">
+          <div class="flex justify-between text-xs sm:text-sm text-[var(--muted-foreground)]">
             <span>10% (Home)</span>
             <span>35&ndash;45% (Commercial)</span>
           </div>
         </div>
       </div>
 
-      <!-- Dedicated 3-Column Row: Interest Rate | Number of Months | Loan Buyer Age -->
+      <!-- 3-Column Row: Interest Rate | Number of Months | Loan Buyer Age -->
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-3 border-t border-[var(--border)]">
         <!-- Column 1: Interest Rate -->
         <div class="space-y-1.5">
-          <div class="flex items-center justify-between text-xs">
-            <label for="inp-bank-rate" class="font-semibold text-[var(--foreground)]">Interest Rate</label>
-            <span id="lbl-eff-rate" class="font-mono font-bold text-[var(--primary)] tabular-nums">8.00% p.a.</span>
+          <div class="flex items-center justify-between text-sm">
+            <label for="inp-bank-rate" class="font-bold text-[var(--foreground)]">Interest Rate</label>
+            <span id="lbl-eff-rate" class="font-mono font-extrabold text-[var(--primary)] tabular-nums">8.00% p.a.</span>
           </div>
-          <div class="flex items-center gap-1.5 bg-[var(--background)] border border-[var(--border)] rounded-xl px-3 py-2">
+          <div class="flex items-center gap-1.5 bg-[var(--surface)] border border-[var(--border)] rounded-xl px-3 py-2.5 focus-within:border-[var(--primary)]">
             <input id="inp-bank-rate" type="number" min="1" max="24" step="0.05" value="8.00"
-                   class="w-full bg-transparent text-sm font-mono font-semibold text-[var(--foreground)] outline-none tabular-nums" />
-            <span class="text-xs font-semibold text-[var(--muted-foreground)]">%</span>
+                   class="w-full bg-transparent text-base sm:text-lg font-mono font-bold text-[var(--foreground)] outline-none tabular-nums" />
+            <span class="text-sm font-bold text-[var(--muted-foreground)]">%</span>
           </div>
           <input id="rng-bank-rate" type="range" min="5" max="16" step="0.05" value="8.00"
                  class="w-full accent-[var(--primary)]" />
-          <div class="text-xs text-[var(--muted-foreground)]">Synced with SBI scheme</div>
+          <div class="text-xs sm:text-sm text-[var(--muted-foreground)]">Synced with SBI scheme</div>
         </div>
 
         <!-- Column 2: Number of Months -->
         <div class="space-y-1.5">
-          <div class="flex items-center justify-between text-xs">
-            <label for="inp-tenure-months" class="font-semibold text-[var(--foreground)]">Number of Months</label>
-            <span id="lbl-tenure-years" class="font-mono font-bold text-[var(--foreground)] tabular-nums">20.0 yrs</span>
+          <div class="flex items-center justify-between text-sm">
+            <label for="inp-tenure-months" class="font-bold text-[var(--foreground)]">Months</label>
+            <span id="lbl-tenure-years" class="font-mono font-extrabold text-[var(--foreground)] tabular-nums">20.0 yrs</span>
           </div>
-          <div class="flex items-center gap-1.5 bg-[var(--background)] border border-[var(--border)] rounded-xl px-3 py-2">
+          <div class="flex items-center gap-1.5 bg-[var(--surface)] border border-[var(--border)] rounded-xl px-3 py-2.5 focus-within:border-[var(--primary)]">
             <input id="inp-tenure-months" type="number" min="1" max="360" step="1" value="240"
-                   class="w-full bg-transparent text-sm font-mono font-semibold text-[var(--foreground)] outline-none tabular-nums" />
-            <span class="text-xs font-semibold text-[var(--muted-foreground)]">mo</span>
+                   class="w-full bg-transparent text-base sm:text-lg font-mono font-bold text-[var(--foreground)] outline-none tabular-nums" />
+            <span class="text-sm font-bold text-[var(--muted-foreground)]">mo</span>
           </div>
           <input id="rng-tenure-months" type="range" min="12" max="360" step="6" value="240"
                  class="w-full accent-[var(--primary)]" />
-          <div id="lbl-months-hint" class="text-xs text-[var(--muted-foreground)]">12&ndash;360 mo (up to 30 yrs)</div>
+          <div id="lbl-months-hint" class="text-xs sm:text-sm text-[var(--muted-foreground)]">Max eligible: 360 mo</div>
         </div>
 
         <!-- Column 3: Loan Buyer Age -->
         <div class="space-y-1.5">
-          <div class="flex items-center justify-between text-xs">
-            <label for="inp-buyer-age" class="font-semibold text-[var(--foreground)]">Loan Buyer Age</label>
+          <div class="flex items-center justify-between text-sm">
+            <label for="inp-buyer-age" class="font-bold text-[var(--foreground)]">Buyer Age</label>
             <span id="lbl-age-max" class="font-mono font-bold text-[var(--foreground)] tabular-nums">Max 70 yrs</span>
           </div>
-          <div class="flex items-center gap-1.5 bg-[var(--background)] border border-[var(--border)] rounded-xl px-3 py-2">
+          <div class="flex items-center gap-1.5 bg-[var(--surface)] border border-[var(--border)] rounded-xl px-3 py-2.5 focus-within:border-[var(--primary)]">
             <input id="inp-buyer-age" type="number" min="18" max="69" step="1" value="35"
-                   class="w-full bg-transparent text-sm font-mono font-semibold text-[var(--foreground)] outline-none tabular-nums" />
-            <span class="text-xs font-semibold text-[var(--muted-foreground)]">yrs</span>
+                   class="w-full bg-transparent text-base sm:text-lg font-mono font-bold text-[var(--foreground)] outline-none tabular-nums" />
+            <span class="text-sm font-bold text-[var(--muted-foreground)]">yrs</span>
           </div>
           <input id="rng-buyer-age" type="range" min="18" max="68" step="1" value="35"
                  class="w-full accent-[var(--primary)]" />
-          <div id="lbl-age-status" class="text-xs font-medium text-[var(--success)]">At loan end: 55 yrs &bull; Eligible</div>
+          <div id="lbl-age-status" class="text-xs sm:text-sm font-semibold text-[var(--success)]">At loan end: 55 yrs &bull; Eligible</div>
         </div>
       </div>
 
-      <!-- Age Eligibility Warning Banner (shown only if requested tenure exceeds SBI age rule) -->
-      <div id="age-warning" class="hidden p-3 rounded-xl bg-[var(--background)] border border-[var(--warning)] text-xs text-[var(--warning)] leading-relaxed fade-in">
+      <!-- Age Maturity Visual Indicator Bar -->
+      <div class="p-3 rounded-xl bg-[var(--surface)] border border-[var(--border)] space-y-1.5">
+        <div class="flex items-center justify-between text-xs sm:text-sm">
+          <span class="font-semibold text-[var(--muted-foreground)]">Age Maturity Indicator</span>
+          <span id="lbl-age-meter" class="font-mono font-bold text-[var(--foreground)] tabular-nums">Ends at 55.0 / 70 yrs</span>
+        </div>
+        <div class="w-full h-2.5 rounded-full bg-[var(--border)]/60 overflow-hidden">
+          <div id="bar-age-meter" class="h-full rounded-full bg-[var(--success)] transition-all duration-300" style="width: 78%"></div>
+        </div>
+      </div>
+
+      <!-- Age Eligibility Warning Banner -->
+      <div id="age-warning" class="hidden p-3.5 rounded-xl bg-[var(--surface)] border border-[var(--warning)] text-sm text-[var(--warning)] leading-relaxed fade-in">
       </div>
 
       <!-- Applicant Type & Net Monthly Income Eligibility -->
-      <div class="pt-3 border-t border-[var(--border)] space-y-2.5">
+      <div class="pt-3 border-t border-[var(--border)] space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <div class="text-xs font-bold text-[var(--foreground)]">Applicant &amp; Net Monthly Income Eligibility</div>
-            <div class="text-xs text-[var(--muted-foreground)]">Check loan eligibility based on net monthly income &amp; age.</div>
+            <div class="text-sm sm:text-base font-bold text-[var(--foreground)]">Applicant &amp; Net Monthly Income</div>
+            <div class="text-xs sm:text-sm text-[var(--muted-foreground)]">Check loan eligibility from net monthly income &amp; age.</div>
           </div>
-          <div class="flex items-center gap-2 text-xs">
-            <label class="flex items-center gap-1.5 cursor-pointer select-none px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)]">
+          <div class="flex items-center gap-2 text-sm">
+            <label class="flex items-center gap-2 cursor-pointer select-none px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--surface)]">
               <input id="chk-single-applicant" type="checkbox" checked class="accent-[var(--primary)] w-4 h-4" />
-              <span class="font-semibold text-[var(--foreground)]">Single</span>
+              <span class="font-bold text-[var(--foreground)]">Single</span>
             </label>
-            <label class="flex items-center gap-1.5 cursor-pointer select-none px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)]">
+            <label class="flex items-center gap-2 cursor-pointer select-none px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--surface)]">
               <input id="chk-two-applicants" type="checkbox" class="accent-[var(--primary)] w-4 h-4" />
-              <span class="font-semibold text-[var(--foreground)]">Joint</span>
+              <span class="font-bold text-[var(--foreground)]">Joint</span>
             </label>
           </div>
         </div>
@@ -316,22 +332,21 @@
         <!-- Single Applicant Income Box -->
         <div id="single-income-wrap" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 fade-in">
           <div class="space-y-1.5">
-            <div class="flex items-center justify-between text-xs">
-              <label for="inp-income-1" class="font-semibold text-[var(--foreground)]">Net Monthly Income</label>
-              <span id="lbl-income-1-short" class="font-mono font-bold text-[var(--primary)] tabular-nums">₹1.50 L/mo</span>
+            <div class="flex items-center justify-between text-sm">
+              <label for="inp-income-1" class="font-bold text-[var(--foreground)]">Net Monthly Income</label>
+              <span id="lbl-income-1-short" class="font-mono font-extrabold text-[var(--primary)] tabular-nums">₹1.50 L/mo</span>
             </div>
-            <div class="flex items-center gap-2 bg-[var(--background)] border border-[var(--border)] rounded-xl px-3 py-2">
-              <span class="text-sm font-semibold text-[var(--muted-foreground)]">₹</span>
+            <div class="flex items-center gap-2 bg-[var(--surface)] border border-[var(--border)] rounded-xl px-3.5 py-2.5 focus-within:border-[var(--primary)]">
+              <span class="text-base font-bold text-[var(--muted-foreground)]">₹</span>
               <input id="inp-income-1" type="number" min="0" max="10000000" step="5000" value="150000"
-                     class="w-full bg-transparent text-sm font-mono font-semibold text-[var(--foreground)] outline-none tabular-nums" />
-              <span class="text-xs font-semibold text-[var(--muted-foreground)]">/mo</span>
+                     class="w-full bg-transparent text-base sm:text-lg font-mono font-bold text-[var(--foreground)] outline-none tabular-nums" />
+              <span class="text-sm font-bold text-[var(--muted-foreground)]">/mo</span>
             </div>
-            <div class="text-xs text-[var(--muted-foreground)]">Monthly in-hand salary / net business income</div>
           </div>
 
-          <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] flex flex-col justify-center space-y-1 text-xs">
+          <div class="p-3.5 rounded-xl bg-[var(--surface)] border border-[var(--border)] flex flex-col justify-center space-y-1.5 text-sm">
             <div class="flex items-center justify-between">
-              <span class="text-[var(--muted-foreground)]">Applicant Age (synced above):</span>
+              <span class="text-[var(--muted-foreground)]">Applicant Age:</span>
               <span id="lbl-single-age-sync" class="font-mono font-bold text-[var(--foreground)] tabular-nums">35 yrs</span>
             </div>
             <div class="flex items-center justify-between">
@@ -341,73 +356,85 @@
           </div>
         </div>
 
-        <!-- 2 Persons Joint Loan Columns (auto-created when 2 Persons is ticked) -->
+        <!-- Joint Loan Columns (auto-created when Joint is ticked) -->
         <div id="two-persons-wrap" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3.5 fade-in">
           <!-- Person 1 Column -->
-          <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-3">
+          <div class="p-3.5 rounded-xl bg-[var(--surface)] border border-[var(--border)] space-y-3">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-bold uppercase tracking-wider text-[var(--primary)]">Person 1 (Primary)</span>
-              <span id="lbl-p1-income-short" class="text-xs font-mono font-bold text-[var(--foreground)] tabular-nums">₹1.50 L/mo</span>
+              <span class="text-sm font-extrabold uppercase tracking-wider text-[var(--primary)]">Person 1</span>
+              <span id="lbl-p1-income-short" class="text-sm font-mono font-bold text-[var(--foreground)] tabular-nums">₹1.50 L/mo</span>
             </div>
             <div class="space-y-1">
-              <label for="inp-p1-income" class="text-xs font-semibold text-[var(--foreground)]">Net Monthly Income (₹)</label>
-              <div class="flex items-center gap-1.5 bg-[var(--card)] border border-[var(--border)] rounded-xl px-3 py-2">
-                <span class="text-xs font-semibold text-[var(--muted-foreground)]">₹</span>
+              <label for="inp-p1-income" class="text-sm font-semibold text-[var(--foreground)]">Net Monthly Income (₹)</label>
+              <div class="flex items-center gap-1.5 bg-[var(--card)] border border-[var(--border)] rounded-xl px-3 py-2 focus-within:border-[var(--primary)]">
+                <span class="text-base font-bold text-[var(--muted-foreground)]">₹</span>
                 <input id="inp-p1-income" type="number" min="0" max="10000000" step="5000" value="150000"
-                       class="w-full bg-transparent text-sm font-mono font-semibold text-[var(--foreground)] outline-none tabular-nums" />
+                       class="w-full bg-transparent text-base font-mono font-bold text-[var(--foreground)] outline-none tabular-nums" />
               </div>
             </div>
             <div class="space-y-1">
-              <label for="inp-p1-age" class="text-xs font-semibold text-[var(--foreground)]">Person 1 Age (yrs)</label>
-              <div class="flex items-center gap-1.5 bg-[var(--card)] border border-[var(--border)] rounded-xl px-3 py-2">
+              <label for="inp-p1-age" class="text-sm font-semibold text-[var(--foreground)]">Person 1 Age (yrs)</label>
+              <div class="flex items-center gap-1.5 bg-[var(--card)] border border-[var(--border)] rounded-xl px-3 py-2 focus-within:border-[var(--primary)]">
                 <input id="inp-p1-age" type="number" min="18" max="69" step="1" value="35"
-                       class="w-full bg-transparent text-sm font-mono font-semibold text-[var(--foreground)] outline-none tabular-nums" />
-                <span class="text-xs font-semibold text-[var(--muted-foreground)]">yrs</span>
+                       class="w-full bg-transparent text-base font-mono font-bold text-[var(--foreground)] outline-none tabular-nums" />
+                <span class="text-sm font-bold text-[var(--muted-foreground)]">yrs</span>
               </div>
             </div>
           </div>
 
           <!-- Person 2 Column -->
-          <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-3">
+          <div class="p-3.5 rounded-xl bg-[var(--surface)] border border-[var(--border)] space-y-3">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-bold uppercase tracking-wider text-[var(--accent)]">Person 2 (Co-Applicant)</span>
-              <span id="lbl-p2-income-short" class="text-xs font-mono font-bold text-[var(--foreground)] tabular-nums">₹75,000/mo</span>
+              <span class="text-sm font-extrabold uppercase tracking-wider text-[var(--accent)]">Person 2</span>
+              <span id="lbl-p2-income-short" class="text-sm font-mono font-bold text-[var(--foreground)] tabular-nums">₹75,000/mo</span>
             </div>
             <div class="space-y-1">
-              <label for="inp-p2-income" class="text-xs font-semibold text-[var(--foreground)]">Net Monthly Income (₹)</label>
-              <div class="flex items-center gap-1.5 bg-[var(--card)] border border-[var(--border)] rounded-xl px-3 py-2">
-                <span class="text-xs font-semibold text-[var(--muted-foreground)]">₹</span>
+              <label for="inp-p2-income" class="text-sm font-semibold text-[var(--foreground)]">Net Monthly Income (₹)</label>
+              <div class="flex items-center gap-1.5 bg-[var(--card)] border border-[var(--border)] rounded-xl px-3 py-2 focus-within:border-[var(--primary)]">
+                <span class="text-base font-bold text-[var(--muted-foreground)]">₹</span>
                 <input id="inp-p2-income" type="number" min="0" max="10000000" step="5000" value="75000"
-                       class="w-full bg-transparent text-sm font-mono font-semibold text-[var(--foreground)] outline-none tabular-nums" />
+                       class="w-full bg-transparent text-base font-mono font-bold text-[var(--foreground)] outline-none tabular-nums" />
               </div>
             </div>
             <div class="space-y-1">
-              <label for="inp-p2-age" class="text-xs font-semibold text-[var(--foreground)]">Person 2 Age (yrs)</label>
-              <div class="flex items-center gap-1.5 bg-[var(--card)] border border-[var(--border)] rounded-xl px-3 py-2">
+              <label for="inp-p2-age" class="text-sm font-semibold text-[var(--foreground)]">Person 2 Age (yrs)</label>
+              <div class="flex items-center gap-1.5 bg-[var(--card)] border border-[var(--border)] rounded-xl px-3 py-2 focus-within:border-[var(--primary)]">
                 <input id="inp-p2-age" type="number" min="18" max="69" step="1" value="32"
-                       class="w-full bg-transparent text-sm font-mono font-semibold text-[var(--foreground)] outline-none tabular-nums" />
-                <span class="text-xs font-semibold text-[var(--muted-foreground)]">yrs</span>
+                       class="w-full bg-transparent text-base font-mono font-bold text-[var(--foreground)] outline-none tabular-nums" />
+                <span class="text-sm font-bold text-[var(--muted-foreground)]">yrs</span>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Live Income & EMI Eligibility Result Banner -->
-        <div id="elig-banner" class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--success)] space-y-2 fade-in">
+        <!-- Live Income & EMI Eligibility Indicator Banner -->
+        <div id="elig-banner" class="p-4 rounded-xl bg-[var(--surface)] border-2 border-[var(--success)] space-y-3 fade-in">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-2">
-              <span id="elig-badge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-[var(--success)] text-white uppercase tracking-wide">
+            <div class="flex items-center gap-2.5">
+              <span id="elig-badge" class="text-xs sm:text-sm font-extrabold px-3 py-1 rounded-full bg-[var(--success)] text-white uppercase tracking-wide">
                 Eligible
               </span>
-              <span id="elig-headline" class="text-xs sm:text-sm font-semibold text-[var(--foreground)]">
-                Your income qualifies for this loan EMI
+              <span id="elig-headline" class="text-sm sm:text-base font-bold text-[var(--foreground)]">
+                Qualified! 55% FOIR covers your EMI
               </span>
             </div>
-            <span id="elig-combined-lbl" class="text-xs font-mono font-bold text-[var(--foreground)] tabular-nums">
-              Combined Income: ₹1.50 L/mo
+            <span id="elig-combined-lbl" class="text-sm font-mono font-bold text-[var(--foreground)] tabular-nums">
+              Income: ₹1.50 L/mo
             </span>
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-2 border-t border-[var(--border)] text-xs">
+
+          <!-- EMI-to-Income Utilization Gauge Indicator -->
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-xs sm:text-sm">
+              <span class="font-semibold text-[var(--muted-foreground)]">EMI vs Max Eligible Limit Indicator</span>
+              <span id="elig-gauge-lbl" class="font-mono font-bold text-[var(--foreground)] tabular-nums">45% of income used (Limit 55%)</span>
+            </div>
+            <div class="w-full h-3 rounded-full bg-[var(--border)]/60 overflow-hidden relative">
+              <div id="bar-elig-gauge" class="h-full rounded-full bg-[var(--success)] transition-all duration-300" style="width: 81%"></div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-2 border-t border-[var(--border)] text-sm">
             <div>
               <span class="text-[var(--muted-foreground)]">Max Eligible EMI:</span>
               <span id="elig-max-emi" class="font-mono font-bold text-[var(--foreground)] tabular-nums ml-1">₹82,500/mo</span>
@@ -425,108 +452,122 @@
       </div>
 
       <!-- Derived Finance Amount Bar -->
-      <div class="pt-3 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
-        <span class="text-[var(--muted-foreground)]">Amount to Finance (Principal / Balance):</span>
-        <span id="lbl-principal" class="font-mono font-bold text-[var(--foreground)] tabular-nums">₹80,00,000 (₹80.00 L)</span>
+      <div class="pt-3 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2 text-sm sm:text-base">
+        <span class="font-medium text-[var(--muted-foreground)]">Amount to Finance (Principal / Balance):</span>
+        <span id="lbl-principal" class="font-mono font-extrabold text-[var(--foreground)] tabular-nums">₹80,00,000 (₹80.00 L)</span>
       </div>
     </section>
 
     <!-- ================= TAB 1: SBI BANK EMI ================= -->
     <section id="panel-bank" class="space-y-4 fade-in">
-      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3 shadow-sm">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <h2 class="text-sm font-bold text-[var(--foreground)]">SBI Loan Scheme</h2>
-          <label class="flex items-center gap-2 text-xs text-[var(--muted-foreground)] cursor-pointer select-none">
+          <h2 class="text-base sm:text-lg font-extrabold text-[var(--foreground)]">SBI Loan Scheme</h2>
+          <label class="flex items-center gap-2 text-sm text-[var(--muted-foreground)] cursor-pointer select-none font-medium">
             <input id="chk-woman" type="checkbox" class="accent-[var(--primary)] w-4 h-4" />
-            <span>Women Borrower (−0.05% concession)</span>
+            <span>Women Borrower (−0.05%)</span>
           </label>
         </div>
 
         <!-- Loan Scheme Selector -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-          <button type="button" data-scheme="home" class="scheme-btn text-left p-2.5 rounded-xl border border-[var(--primary)] bg-[var(--background)] transition">
-            <div class="text-xs font-bold text-[var(--primary)]">Home Loan</div>
-            <div id="sch-home-rate" class="text-xs font-mono text-[var(--primary)] mt-0.5 tabular-nums">8.00% p.a.</div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <button type="button" data-scheme="home" class="scheme-btn text-left p-3 rounded-xl border-2 border-[var(--primary)] bg-[var(--surface)] transition">
+            <div class="text-sm font-bold text-[var(--primary)]">Home Loan</div>
+            <div id="sch-home-rate" class="text-sm font-mono font-semibold text-[var(--primary)] mt-0.5 tabular-nums">8.00% p.a.</div>
           </button>
-          <button type="button" data-scheme="maxgain" class="scheme-btn text-left p-2.5 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition">
-            <div class="text-xs font-bold text-[var(--foreground)]">MaxGain OD</div>
-            <div id="sch-maxgain-rate" class="text-xs font-mono text-[var(--muted-foreground)] mt-0.5 tabular-nums">8.50% p.a.</div>
+          <button type="button" data-scheme="maxgain" class="scheme-btn text-left p-3 rounded-xl border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--primary)] transition">
+            <div class="text-sm font-bold text-[var(--foreground)]">MaxGain OD</div>
+            <div id="sch-maxgain-rate" class="text-sm font-mono text-[var(--muted-foreground)] mt-0.5 tabular-nums">8.50% p.a.</div>
           </button>
-          <button type="button" data-scheme="lap" class="scheme-btn text-left p-2.5 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition">
-            <div class="text-xs font-bold text-[var(--foreground)]">P-LAP</div>
-            <div id="sch-lap-rate" class="text-xs font-mono text-[var(--muted-foreground)] mt-0.5 tabular-nums">9.70% p.a.</div>
+          <button type="button" data-scheme="lap" class="scheme-btn text-left p-3 rounded-xl border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--primary)] transition">
+            <div class="text-sm font-bold text-[var(--foreground)]">P-LAP</div>
+            <div id="sch-lap-rate" class="text-sm font-mono text-[var(--muted-foreground)] mt-0.5 tabular-nums">9.70% p.a.</div>
           </button>
-          <button type="button" data-scheme="cre" class="scheme-btn text-left p-2.5 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition">
-            <div class="text-xs font-bold text-[var(--foreground)]">Commercial</div>
-            <div id="sch-cre-rate" class="text-xs font-mono text-[var(--muted-foreground)] mt-0.5 tabular-nums">10.00% p.a.</div>
+          <button type="button" data-scheme="cre" class="scheme-btn text-left p-3 rounded-xl border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--primary)] transition">
+            <div class="text-sm font-bold text-[var(--foreground)]">Commercial</div>
+            <div id="sch-cre-rate" class="text-sm font-mono text-[var(--muted-foreground)] mt-0.5 tabular-nums">10.00% p.a.</div>
           </button>
         </div>
-        <div class="text-xs text-[var(--muted-foreground)]">
-          SBI maturity age guide: Home Loan &amp; MaxGain up to <strong>70 yrs</strong> (max 360 mo) &bull; P-LAP &amp; Commercial up to <strong>65 yrs</strong>.
+        <div class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+          SBI maturity age guide: Home Loan &amp; MaxGain up to <strong>70 yrs</strong> &bull; P-LAP &amp; Commercial up to <strong>65 yrs</strong>.
         </div>
       </div>
 
-      <!-- SBI Results Card + Donut Chart -->
-      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5">
+      <!-- SBI Results Card + Donut Chart + Milestone Bar Chart -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-5 shadow-sm">
         <div class="grid grid-cols-1 sm:grid-cols-5 gap-5 items-center">
-          <div class="sm:col-span-3 space-y-3">
+          <div class="sm:col-span-3 space-y-3.5">
             <div>
-              <div class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Monthly Bank EMI (Eligible)</div>
-              <div id="out-bank-emi" class="kpi-big font-mono font-bold text-[var(--primary)] tabular-nums mt-0.5">₹66,915</div>
-              <div id="out-bank-emi-sub" class="text-xs text-[var(--muted-foreground)] mt-0.5">240 months (20.0 yrs) &bull; Ends at age 55 yrs</div>
+              <div class="text-xs sm:text-sm font-bold uppercase tracking-wider text-[var(--primary)]">Monthly Bank EMI (Eligible)</div>
+              <div id="out-bank-emi" class="kpi-big font-mono font-extrabold text-[var(--primary)] tabular-nums mt-0.5">₹66,915</div>
+              <div id="out-bank-emi-sub" class="text-sm text-[var(--muted-foreground)] mt-0.5">240 months (20.0 yrs) &bull; Ends at age 55 yrs</div>
             </div>
 
-            <div class="grid grid-cols-2 gap-2.5 pt-2 border-t border-[var(--border)] text-xs">
-              <div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+            <div class="grid grid-cols-2 gap-2.5 pt-2 border-t border-[var(--border)] text-sm">
+              <div class="p-3 rounded-xl bg-[var(--surface)] border border-[var(--border)]">
                 <div class="text-[var(--muted-foreground)]">Principal Loan</div>
-                <div id="out-bank-prin" class="font-mono font-bold text-sm text-[var(--foreground)] mt-0.5 tabular-nums">₹80.00 L</div>
+                <div id="out-bank-prin" class="font-mono font-extrabold text-base text-[var(--primary)] mt-0.5 tabular-nums">₹80.00 L</div>
               </div>
-              <div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)]">
-                <div class="text-[var(--muted-foreground)]">Total Interest (Riba)</div>
-                <div id="out-bank-int" class="font-mono font-bold text-sm text-[var(--error)] mt-0.5 tabular-nums">₹80.60 L</div>
+              <div class="p-3 rounded-xl bg-[var(--surface)] border border-[var(--border)]">
+                <div class="text-[var(--muted-foreground)]">Total Interest</div>
+                <div id="out-bank-int" class="font-mono font-extrabold text-base text-[var(--chart-2)] mt-0.5 tabular-nums">₹80.60 L</div>
               </div>
-              <div class="col-span-2 p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)] flex items-center justify-between">
-                <span class="text-[var(--muted-foreground)]">Total Bank Payable (Prin + Int)</span>
-                <span id="out-bank-tot" class="font-mono font-bold text-sm text-[var(--foreground)] tabular-nums">₹1.61 Cr</span>
+              <div class="col-span-2 p-3 rounded-xl bg-[var(--surface)] border border-[var(--border)] flex items-center justify-between">
+                <span class="text-[var(--muted-foreground)] font-medium">Total Payable (Prin + Int)</span>
+                <span id="out-bank-tot" class="font-mono font-extrabold text-base text-[var(--foreground)] tabular-nums">₹1.61 Cr</span>
               </div>
             </div>
           </div>
 
-          <!-- Clean SVG Donut -->
-          <div class="sm:col-span-2 flex flex-col items-center justify-center">
-            <svg id="svg-bank-donut" viewBox="0 0 180 180" class="w-40 h-40">
+          <!-- Clean SVG Donut Chart + Ratio Indicator -->
+          <div class="sm:col-span-2 flex flex-col items-center justify-center space-y-2.5">
+            <svg id="svg-bank-donut" viewBox="0 0 180 180" class="w-44 h-44">
               <circle cx="90" cy="90" r="68" fill="none" stroke="var(--border)" stroke-width="22"></circle>
               <circle id="donut-prin" cx="90" cy="90" r="68" fill="none" stroke="var(--chart-1)" stroke-width="22"
                       stroke-dasharray="427.26" stroke-dashoffset="0" transform="rotate(-90 90 90)" stroke-linecap="butt"></circle>
-              <circle id="donut-int" cx="90" cy="90" r="68" fill="none" stroke="var(--error)" stroke-width="22"
+              <circle id="donut-int" cx="90" cy="90" r="68" fill="none" stroke="var(--chart-2)" stroke-width="22"
                       stroke-dasharray="427.26" stroke-dashoffset="214" transform="rotate(-90 90 90)" stroke-linecap="butt"></circle>
-              <text x="90" y="85" text-anchor="middle" fill="var(--muted-foreground)" font-size="12" font-weight="600">Interest</text>
-              <text id="donut-pct" x="90" y="106" text-anchor="middle" fill="var(--foreground)" font-size="18" font-weight="700" class="tabular-nums">50%</text>
+              <text x="90" y="84" text-anchor="middle" fill="var(--muted-foreground)" font-size="13" font-weight="600">Interest</text>
+              <text id="donut-pct" x="90" y="108" text-anchor="middle" fill="var(--foreground)" font-size="21" font-weight="800" class="tabular-nums">50%</text>
             </svg>
-            <div class="flex items-center gap-4 text-xs mt-1">
-              <span class="flex items-center gap-1.5 text-[var(--muted-foreground)]">
-                <span class="w-2.5 h-2.5 rounded-full bg-[var(--chart-1)]"></span>Principal
+            <div class="flex items-center gap-4 text-sm font-medium">
+              <span class="flex items-center gap-1.5 text-[var(--foreground)]">
+                <span class="w-3 h-3 rounded-full bg-[var(--chart-1)]"></span>Principal
               </span>
-              <span class="flex items-center gap-1.5 text-[var(--muted-foreground)]">
-                <span class="w-2.5 h-2.5 rounded-full bg-[var(--error)]"></span>Interest
+              <span class="flex items-center gap-1.5 text-[var(--foreground)]">
+                <span class="w-3 h-3 rounded-full bg-[var(--chart-2)]"></span>Interest
               </span>
+            </div>
+            <!-- Stacked Ratio Indicator -->
+            <div class="w-full max-w-[200px] h-2.5 rounded-full overflow-hidden flex bg-[var(--border)]">
+              <div id="ratio-prin" class="h-full bg-[var(--chart-1)] transition-all duration-300" style="width: 50%"></div>
+              <div id="ratio-int" class="h-full bg-[var(--chart-2)] transition-all duration-300" style="width: 50%"></div>
             </div>
           </div>
         </div>
 
+        <!-- Milestone Principal vs Interest Breakdown Chart -->
+        <div class="pt-4 border-t border-[var(--border)] space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="text-sm font-bold text-[var(--foreground)]">Principal vs. Interest Progression Chart</div>
+            <div class="text-xs sm:text-sm text-[var(--muted-foreground)]">Annual payment split across tenure</div>
+          </div>
+          <div id="milestone-chart" class="grid grid-cols-5 gap-2 sm:gap-3 items-end pt-2 px-1"></div>
+        </div>
+
         <!-- Amortization Toggle -->
-        <div class="mt-4 pt-3 border-t border-[var(--border)]">
-          <button id="btn-amort-toggle" type="button" class="text-xs font-semibold text-[var(--link)] hover:underline">
+        <div class="pt-3 border-t border-[var(--border)]">
+          <button id="btn-amort-toggle" type="button" class="text-sm font-bold text-[var(--link)] hover:underline">
             Show Year-by-Year Amortization Schedule &#9662;
           </button>
           <div id="amort-wrap" class="hidden mt-3 overflow-x-auto">
-            <table class="w-full text-xs text-right tabular-nums">
+            <table class="w-full text-sm text-right tabular-nums">
               <thead>
                 <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
                   <th class="py-2 pr-2 text-left">Year</th>
-                  <th class="py-2 px-2">Months</th>
-                  <th class="py-2 px-2">Principal Paid</th>
-                  <th class="py-2 px-2">Interest Paid</th>
+                  <th class="py-2 px-2">Mo</th>
+                  <th class="py-2 px-2">Principal</th>
+                  <th class="py-2 px-2">Interest</th>
                   <th class="py-2 pl-2">Balance</th>
                 </tr>
               </thead>
@@ -539,100 +580,99 @@
 
     <!-- ================= TAB 2: HALAL / INTEREST-FREE ================= -->
     <section id="panel-halal" class="hidden space-y-4 fade-in">
-      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4 shadow-sm">
         <div>
-          <h2 class="text-sm font-bold text-[var(--foreground)]">Interest-Free / Shariah-Compliant Structure</h2>
-          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Choose a transparent, zero-Riba payment structure. Uses your exact Number of Months above.</p>
+          <h2 class="text-base sm:text-lg font-extrabold text-[var(--foreground)]">Interest-Free / Shariah-Compliant Structure</h2>
+          <p class="text-sm text-[var(--muted-foreground)] mt-0.5">Choose a transparent, zero-Riba payment structure. Uses your exact Number of Months above.</p>
         </div>
 
         <!-- Structure Selector -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-          <button type="button" data-halal="zero" class="halal-mode-btn text-left p-3 rounded-xl border border-[var(--primary)] bg-[var(--background)] transition">
-            <div class="text-xs font-bold text-[var(--primary)]">0% Direct Deferred</div>
-            <div class="text-xs text-[var(--muted-foreground)] mt-0.5">Builder / Seller plan, 0% markup</div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <button type="button" data-halal="zero" class="halal-mode-btn text-left p-3.5 rounded-xl border-2 border-[var(--primary)] bg-[var(--surface)] transition">
+            <div class="text-sm font-bold text-[var(--primary)]">0% Direct Deferred</div>
+            <div class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-0.5">Builder / Seller plan, 0% markup</div>
           </button>
-          <button type="button" data-halal="murabaha" class="halal-mode-btn text-left p-3 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition">
-            <div class="text-xs font-bold text-[var(--foreground)]">Murabaha (Cost-Plus)</div>
-            <div class="text-xs text-[var(--muted-foreground)] mt-0.5">Fixed agreed profit, never compounds</div>
+          <button type="button" data-halal="murabaha" class="halal-mode-btn text-left p-3.5 rounded-xl border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--primary)] transition">
+            <div class="text-sm font-bold text-[var(--foreground)]">Murabaha (Cost-Plus)</div>
+            <div class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-0.5">Fixed agreed profit, never compounds</div>
           </button>
-          <button type="button" data-halal="musharakah" class="halal-mode-btn text-left p-3 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition">
-            <div class="text-xs font-bold text-[var(--foreground)]">Diminishing Musharakah</div>
-            <div class="text-xs text-[var(--muted-foreground)] mt-0.5">Co-ownership + declining rent</div>
+          <button type="button" data-halal="musharakah" class="halal-mode-btn text-left p-3.5 rounded-xl border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--primary)] transition">
+            <div class="text-sm font-bold text-[var(--foreground)]">Diminishing Musharakah</div>
+            <div class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-0.5">Co-ownership + declining rent</div>
           </button>
         </div>
 
         <!-- Dynamic Halal Controls -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] flex items-center justify-between text-xs">
-            <span class="text-[var(--muted-foreground)]">Active Payment Period (from above)</span>
+          <div class="p-3.5 rounded-xl bg-[var(--surface)] border border-[var(--border)] flex items-center justify-between text-sm">
+            <span class="text-[var(--muted-foreground)]">Active Payment Period:</span>
             <span id="lbl-halal-sync-months" class="font-mono font-bold text-[var(--foreground)] tabular-nums">240 mo (20.0 yrs)</span>
           </div>
 
-          <!-- Extra Field: Zero (Balloon), Murabaha (Fixed Margin %), Musharakah (Monthly Rent % p.a.) -->
           <div id="halal-field-zero" class="space-y-1.5">
-            <div class="flex items-center justify-between text-xs">
-              <label for="inp-balloon-pct" class="font-semibold">Possession / Final Balloon (%)</label>
-              <span id="lbl-balloon-amt" class="font-mono text-[var(--muted-foreground)] tabular-nums">₹0</span>
+            <div class="flex items-center justify-between text-sm">
+              <label for="inp-balloon-pct" class="font-bold">Possession / Final Balloon (%)</label>
+              <span id="lbl-balloon-amt" class="font-mono font-semibold text-[var(--muted-foreground)] tabular-nums">₹0</span>
             </div>
             <input id="inp-balloon-pct" type="number" min="0" max="50" step="5" value="0"
-                   class="w-full bg-[var(--background)] border border-[var(--border)] rounded-xl px-3 py-2 text-sm font-mono font-semibold text-[var(--foreground)] outline-none tabular-nums" />
-            <div class="text-xs text-[var(--muted-foreground)]">Optional lump sum payable at handover (0% interest).</div>
+                   class="w-full bg-[var(--surface)] border border-[var(--border)] rounded-xl px-3.5 py-2.5 text-base font-mono font-bold text-[var(--foreground)] outline-none tabular-nums" />
+            <div class="text-xs sm:text-sm text-[var(--muted-foreground)]">Optional lump sum payable at handover (0% interest).</div>
           </div>
 
           <div id="halal-field-murabaha" class="hidden space-y-1.5">
-            <div class="flex items-center justify-between text-xs">
-              <label for="inp-mura-markup" class="font-semibold">Total Fixed Markup (% of Balance)</label>
-              <span id="lbl-mura-profit" class="font-mono text-[var(--muted-foreground)] tabular-nums">Fixed upfront</span>
+            <div class="flex items-center justify-between text-sm">
+              <label for="inp-mura-markup" class="font-bold">Total Fixed Markup (% of Balance)</label>
+              <span id="lbl-mura-profit" class="font-mono font-semibold text-[var(--muted-foreground)] tabular-nums">Fixed upfront</span>
             </div>
             <input id="inp-mura-markup" type="number" min="0" max="60" step="1" value="18"
-                   class="w-full bg-[var(--background)] border border-[var(--border)] rounded-xl px-3 py-2 text-sm font-mono font-semibold text-[var(--foreground)] outline-none tabular-nums" />
-            <div class="text-xs text-[var(--muted-foreground)]">Agreed once in sale contract; does not compound or incur late interest.</div>
+                   class="w-full bg-[var(--surface)] border border-[var(--border)] rounded-xl px-3.5 py-2.5 text-base font-mono font-bold text-[var(--foreground)] outline-none tabular-nums" />
+            <div class="text-xs sm:text-sm text-[var(--muted-foreground)]">Agreed once in sale contract; never compounds.</div>
           </div>
 
           <div id="halal-field-musharakah" class="hidden space-y-1.5">
-            <div class="flex items-center justify-between text-xs">
-              <label for="inp-mush-rent" class="font-semibold">Annual Rental Rate on Financier Share</label>
+            <div class="flex items-center justify-between text-sm">
+              <label for="inp-mush-rent" class="font-bold">Annual Rental Rate on Partner Share</label>
               <span class="font-mono text-[var(--muted-foreground)]">Fair market rent</span>
             </div>
             <input id="inp-mush-rent" type="number" min="1" max="15" step="0.25" value="6.50"
-                   class="w-full bg-[var(--background)] border border-[var(--border)] rounded-xl px-3 py-2 text-sm font-mono font-semibold text-[var(--foreground)] outline-none tabular-nums" />
-            <div class="text-xs text-[var(--muted-foreground)]">Rent drops every month as you buy out the partner&rsquo;s share.</div>
+                   class="w-full bg-[var(--surface)] border border-[var(--border)] rounded-xl px-3.5 py-2.5 text-base font-mono font-bold text-[var(--foreground)] outline-none tabular-nums" />
+            <div class="text-xs sm:text-sm text-[var(--muted-foreground)]">Rent drops every month as you buy out the share.</div>
           </div>
         </div>
       </div>
 
       <!-- Halal Results Card -->
-      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4 shadow-sm">
         <div class="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <div id="out-halal-kicker" class="text-xs font-semibold uppercase tracking-wider text-[var(--success)]">
+            <div id="out-halal-kicker" class="text-xs sm:text-sm font-bold uppercase tracking-wider text-[var(--success)]">
               0% Interest &bull; Equal Monthly Installment
             </div>
-            <div id="out-halal-emi" class="kpi-big font-mono font-bold text-[var(--success)] tabular-nums mt-0.5">₹33,333</div>
-            <div id="out-halal-sub" class="text-xs text-[var(--muted-foreground)] mt-0.5">240 fixed payments &bull; Zero Riba</div>
+            <div id="out-halal-emi" class="kpi-big font-mono font-extrabold text-[var(--success)] tabular-nums mt-0.5">₹33,333</div>
+            <div id="out-halal-sub" class="text-sm text-[var(--muted-foreground)] mt-0.5">240 fixed payments &bull; Zero Riba</div>
           </div>
-          <span class="text-xs font-semibold px-3 py-1.5 rounded-full bg-[var(--background)] border border-[var(--border)] text-[var(--success)]">
+          <span class="text-sm font-bold px-3.5 py-1.5 rounded-full bg-[var(--surface)] border border-[var(--border)] text-[var(--success)]">
             0% Riba (Interest)
           </span>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
-          <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-sm">
+          <div class="p-3.5 rounded-xl bg-[var(--surface)] border border-[var(--border)]">
             <div class="text-[var(--muted-foreground)]">Base Equity / Balance</div>
-            <div id="out-halal-base" class="font-mono font-bold text-sm text-[var(--foreground)] mt-0.5 tabular-nums">₹80.00 L</div>
+            <div id="out-halal-base" class="font-mono font-extrabold text-base text-[var(--foreground)] mt-0.5 tabular-nums">₹80.00 L</div>
           </div>
-          <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+          <div class="p-3.5 rounded-xl bg-[var(--surface)] border border-[var(--border)]">
             <div id="lbl-halal-extra" class="text-[var(--muted-foreground)]">Interest / Markup</div>
-            <div id="out-halal-extra" class="font-mono font-bold text-sm text-[var(--success)] mt-0.5 tabular-nums">₹0 (Free)</div>
+            <div id="out-halal-extra" class="font-mono font-extrabold text-base text-[var(--success)] mt-0.5 tabular-nums">₹0 (Free)</div>
           </div>
-          <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+          <div class="p-3.5 rounded-xl bg-[var(--surface)] border border-[var(--border)]">
             <div class="text-[var(--muted-foreground)]">Total Payable (Incl. Down)</div>
-            <div id="out-halal-tot" class="font-mono font-bold text-sm text-[var(--foreground)] mt-0.5 tabular-nums">₹1.00 Cr</div>
+            <div id="out-halal-tot" class="font-mono font-extrabold text-base text-[var(--foreground)] mt-0.5 tabular-nums">₹1.00 Cr</div>
           </div>
         </div>
 
         <!-- Sharia Principle Note -->
-        <div id="halal-note" class="text-xs text-[var(--muted-foreground)] leading-relaxed p-3 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+        <div id="halal-note" class="text-sm text-[var(--muted-foreground)] leading-relaxed p-3.5 rounded-xl bg-[var(--surface)] border border-[var(--border)]">
           <strong class="text-[var(--foreground)]">Direct 0% Deferred Sale:</strong> The developer or seller accepts equal, interest-free installments over an agreed period. Always verify sale deed terms and ensure no compounding late-payment penalties apply. Consult a qualified Islamic scholar for contract certification.
         </div>
       </div>
@@ -640,28 +680,28 @@
 
     <!-- ================= TAB 3: COMPARE BOTH ================= -->
     <section id="panel-compare" class="hidden space-y-4 fade-in">
-      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4 shadow-sm">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 class="text-sm font-bold text-[var(--foreground)]">SBI Bank EMI vs. Halal Payment Comparison</h2>
-            <p class="text-xs text-[var(--muted-foreground)]">Uses your active inputs: property price, down payment, interest rate, months &amp; buyer age.</p>
+            <h2 class="text-base sm:text-lg font-extrabold text-[var(--foreground)]">SBI Bank EMI vs. Halal Payment Comparison</h2>
+            <p class="text-sm text-[var(--muted-foreground)]">Uses your active inputs: price, down payment, rate, months &amp; buyer age.</p>
           </div>
-          <span id="cmp-savings-pill" class="text-xs font-bold px-3 py-1.5 rounded-full bg-[var(--background)] border border-[var(--border)] text-[var(--success)] tabular-nums">
+          <span id="cmp-savings-pill" class="text-sm font-extrabold px-3.5 py-1.5 rounded-full bg-[var(--surface)] border border-[var(--border)] text-[var(--success)] tabular-nums">
             Halal saves ₹80.60 L
           </span>
         </div>
 
         <!-- Comparison Cards -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-          <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-sm">
+          <div class="p-4 rounded-xl bg-[var(--surface)] border border-[var(--border)] space-y-2">
             <div class="flex items-center justify-between">
-              <span class="font-bold text-[var(--foreground)]">SBI Bank Loan</span>
+              <span class="font-extrabold text-[var(--foreground)]">SBI Bank Loan</span>
               <span id="cmp-bank-rate" class="font-mono text-[var(--muted-foreground)] tabular-nums">8.00% &bull; 240 mo</span>
             </div>
-            <div class="text-lg font-mono font-bold text-[var(--primary)] tabular-nums" id="cmp-bank-emi">₹66,915 / mo</div>
+            <div class="text-xl font-mono font-extrabold text-[var(--primary)] tabular-nums" id="cmp-bank-emi">₹66,915 / mo</div>
             <div class="flex justify-between pt-2 border-t border-[var(--border)]">
               <span class="text-[var(--muted-foreground)]">Extra Cost (Interest):</span>
-              <span id="cmp-bank-extra" class="font-mono font-bold text-[var(--error)] tabular-nums">₹80.60 L</span>
+              <span id="cmp-bank-extra" class="font-mono font-bold text-[var(--chart-2)] tabular-nums">₹80.60 L</span>
             </div>
             <div class="flex justify-between">
               <span class="text-[var(--muted-foreground)]">Total Cost of Property:</span>
@@ -669,12 +709,12 @@
             </div>
           </div>
 
-          <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2">
+          <div class="p-4 rounded-xl bg-[var(--surface)] border border-[var(--border)] space-y-2">
             <div class="flex items-center justify-between">
-              <span id="cmp-halal-title" class="font-bold text-[var(--success)]">Halal 0% Deferred</span>
+              <span id="cmp-halal-title" class="font-extrabold text-[var(--success)]">Halal 0% Deferred</span>
               <span id="cmp-halal-term" class="font-mono text-[var(--muted-foreground)] tabular-nums">0% Riba &bull; 240 mo</span>
             </div>
-            <div class="text-lg font-mono font-bold text-[var(--success)] tabular-nums" id="cmp-halal-emi">₹33,333 / mo</div>
+            <div class="text-xl font-mono font-extrabold text-[var(--success)] tabular-nums" id="cmp-halal-emi">₹33,333 / mo</div>
             <div class="flex justify-between pt-2 border-t border-[var(--border)]">
               <span class="text-[var(--muted-foreground)]">Extra Cost (Markup / Rent):</span>
               <span id="cmp-halal-extra" class="font-mono font-bold text-[var(--success)] tabular-nums">₹0</span>
@@ -688,23 +728,23 @@
 
         <!-- Visual Comparison Bar Chart -->
         <div class="pt-2 space-y-3">
-          <div class="text-xs font-semibold text-[var(--muted-foreground)]">Total Out-of-Pocket Property Cost Comparison</div>
-          <div class="space-y-2.5 text-xs">
+          <div class="text-sm font-bold text-[var(--muted-foreground)]">Total Out-of-Pocket Property Cost Comparison</div>
+          <div class="space-y-3 text-sm">
             <div class="space-y-1">
               <div class="flex justify-between">
-                <span class="font-medium text-[var(--foreground)]">SBI Bank Total</span>
-                <span id="bar-lbl-bank" class="font-mono font-semibold tabular-nums">₹1.81 Cr</span>
+                <span class="font-semibold text-[var(--foreground)]">SBI Bank Total</span>
+                <span id="bar-lbl-bank" class="font-mono font-bold tabular-nums">₹1.81 Cr</span>
               </div>
-              <div class="w-full h-5 rounded-lg bg-[var(--background)] border border-[var(--border)] overflow-hidden">
-                <div id="bar-fill-bank" class="h-full bg-[var(--error)] transition-all duration-300" style="width: 100%"></div>
+              <div class="w-full h-6 rounded-lg bg-[var(--surface)] border border-[var(--border)] overflow-hidden">
+                <div id="bar-fill-bank" class="h-full bg-[var(--primary)] transition-all duration-300" style="width: 100%"></div>
               </div>
             </div>
             <div class="space-y-1">
               <div class="flex justify-between">
-                <span class="font-medium text-[var(--foreground)]">Halal Option Total</span>
-                <span id="bar-lbl-halal" class="font-mono font-semibold tabular-nums">₹1.00 Cr</span>
+                <span class="font-semibold text-[var(--foreground)]">Halal Option Total</span>
+                <span id="bar-lbl-halal" class="font-mono font-bold tabular-nums">₹1.00 Cr</span>
               </div>
-              <div class="w-full h-5 rounded-lg bg-[var(--background)] border border-[var(--border)] overflow-hidden">
+              <div class="w-full h-6 rounded-lg bg-[var(--surface)] border border-[var(--border)] overflow-hidden">
                 <div id="bar-fill-halal" class="h-full bg-[var(--success)] transition-all duration-300" style="width: 55%"></div>
               </div>
             </div>
@@ -714,11 +754,11 @@
     </section>
 
     <!-- Compact Footer: Black & White SHARE Pill + Green WhatsApp Pill -->
-    <footer class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3.5 sm:p-4 space-y-2.5">
+    <footer class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 shadow-sm">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <!-- Black & White SHARE Pill Button -->
         <button id="btn-share-summary" type="button"
-                class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-black text-white border border-black dark:border-white font-extrabold text-xs sm:text-sm tracking-wide shadow-sm hover:opacity-90 active:scale-[0.99] transition">
+                class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-black text-white border border-black dark:border-white font-extrabold text-sm tracking-wide shadow-sm hover:opacity-90 active:scale-[0.99] transition">
           <span id="lbl-share-btn">SHARE</span>
           <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M15 8l5 4-5 4m5-4H9a5 5 0 00-5 5v2" />
@@ -729,13 +769,13 @@
         <a id="btn-whatsapp-aazam" href="https://wa.me/917039938171" target="_blank" rel="noopener noreferrer"
            aria-label="Connect with Aazam MR on WhatsApp (+91 70399 38171)"
            class="inline-flex items-center group no-underline">
-          <span class="w-10 h-10 rounded-full bg-[#25D366] group-hover:bg-[#1EBE5D] text-white flex items-center justify-center shadow-sm z-10 -mr-3 transition shrink-0">
+          <span class="w-11 h-11 rounded-full bg-[#25D366] group-hover:bg-[#1EBE5D] text-white flex items-center justify-center shadow-sm z-10 -mr-3 transition shrink-0">
             <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.28-1.65a11.87 11.87 0 005.78 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42zM12.06 21.8h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.86 9.86 0 01-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 012.89 6.99c0 5.45-4.44 9.88-9.9 9.88zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
             </svg>
           </span>
-          <span class="pl-5 pr-4 py-1.5 rounded-full bg-white border-2 border-[#25D366] text-[#16A34A] font-bold text-xs sm:text-sm group-hover:bg-[#F0FDF4] transition">
-            WhatsApp <span class="font-medium text-[#15803D]">+91 70399 38171</span>
+          <span class="pl-5 pr-4 py-2 rounded-full bg-white border-2 border-[#25D366] text-[#16A34A] font-bold text-sm group-hover:bg-[#F0FDF4] transition">
+            WhatsApp <span class="font-semibold text-[#15803D]">+91 70399 38171</span>
           </span>
         </a>
       </div>
@@ -746,8 +786,6 @@
     (() => {
       const DEFAULT_RATES = { home: 8.00, maxgain: 8.50, lap: 9.70, cre: 10.00, date: '15 Dec 2026' };
       const STORE_KEY = 'aazam_sbi_property_rates_v2';
-
-      // Max loan maturity age limits by SBI scheme
       const MAX_MATURITY_AGE = { home: 70, maxgain: 70, lap: 65, cre: 65 };
 
       const PRESETS = {
@@ -816,7 +854,9 @@
         state.scheme = scheme;
         document.querySelectorAll('.scheme-btn').forEach(btn => {
           const active = btn.dataset.scheme === scheme;
+          btn.classList.toggle('border-2', active);
           btn.classList.toggle('border-[var(--primary)]', active);
+          btn.classList.toggle('border', !active);
           btn.classList.toggle('border-[var(--border)]', !active);
           btn.querySelectorAll('div').forEach(d => {
             d.classList.toggle('text-[var(--primary)]', active);
@@ -849,7 +889,9 @@
         state.halalMode = mode;
         document.querySelectorAll('.halal-mode-btn').forEach(btn => {
           const active = btn.dataset.halal === mode;
+          btn.classList.toggle('border-2', active);
           btn.classList.toggle('border-[var(--primary)]', active);
+          btn.classList.toggle('border', !active);
           btn.classList.toggle('border-[var(--border)]', !active);
           btn.firstElementChild.classList.toggle('text-[var(--primary)]', active);
           btn.firstElementChild.classList.toggle('text-[var(--foreground)]', !active);
@@ -961,7 +1003,6 @@
         const inc2 = isTwo ? Math.max(0, parseFloat($('inp-p2-income').value) || 0) : 0;
         const combinedIncome = inc1 + inc2;
 
-        // Sync single/primary display labels
         $('lbl-income-1-short').textContent = `${fmtShort(inc1)}/mo`;
         $('lbl-p1-income-short').textContent = `${fmtShort(inc1)}/mo`;
         $('lbl-p2-income-short').textContent = `${fmtShort(inc2)}/mo`;
@@ -973,7 +1014,6 @@
         const effMonths = isCapped ? maxEligibleMonths : reqMonths;
         const endAge = buyerAge + effMonths / 12;
 
-        // Top core labels
         $('lbl-price-short').textContent = fmtShort(price);
         $('lbl-down-amt').textContent = `${fmtShort(downAmt)} (${downPct.toFixed(0)}%)`;
         $('lbl-principal').textContent = `${fmtINR(principal)} (${fmtShort(principal)})`;
@@ -982,24 +1022,30 @@
         $('lbl-eff-rate').textContent = rate.toFixed(2) + '% p.a.';
         $('lbl-tenure-years').textContent = `${(reqMonths / 12).toFixed(1)} yrs`;
         $('lbl-months-hint').textContent = isTwo
-          ? `Max for older applicant (${buyerAge} yrs): ${maxEligibleMonths} mo`
-          : `Max eligible for age ${buyerAge}: ${maxEligibleMonths} mo`;
+          ? `Older applicant (${buyerAge}y): max ${maxEligibleMonths} mo`
+          : `Max eligible: ${maxEligibleMonths} mo`;
         $('lbl-age-max').textContent = `Max ${maxAge} yrs`;
 
         const ageStatus = $('lbl-age-status');
         const warnBox = $('age-warning');
         if (isCapped) {
-          ageStatus.textContent = `Capped to ${effMonths} mo (ends age ${endAge.toFixed(0)})`;
-          ageStatus.className = 'text-xs font-semibold text-[var(--warning)]';
+          ageStatus.textContent = `Capped to ${effMonths} mo (ends ${endAge.toFixed(0)}y)`;
+          ageStatus.className = 'text-xs sm:text-sm font-bold text-[var(--warning)]';
           warnBox.classList.remove('hidden');
-          warnBox.innerHTML = `<strong>Buyer Age Limit Applied:</strong> Based on ${isTwo ? 'older applicant ' : ''}age <strong>${buyerAge}</strong>, a <strong>${reqMonths}-month</strong> loan would finish at age <strong>${(buyerAge + reqMonths / 12).toFixed(1)} yrs</strong>, above SBI&rsquo;s max maturity age of <strong>${maxAge} yrs</strong> for this scheme. Bank EMI below is adjusted to your maximum eligible tenure of <strong>${effMonths} months (${(effMonths / 12).toFixed(1)} yrs)</strong>.`;
+          warnBox.innerHTML = `<strong>Buyer Age Limit Applied:</strong> Based on ${isTwo ? 'older applicant ' : ''}age <strong>${buyerAge}</strong>, a <strong>${reqMonths}-month</strong> loan would finish at age <strong>${(buyerAge + reqMonths / 12).toFixed(1)} yrs</strong>, above SBI&rsquo;s max maturity age of <strong>${maxAge} yrs</strong>. Bank EMI below is adjusted to <strong>${effMonths} months (${(effMonths / 12).toFixed(1)} yrs)</strong>.`;
         } else {
           ageStatus.textContent = `At loan end: ${endAge.toFixed(1)} yrs • Eligible`;
-          ageStatus.className = 'text-xs font-medium text-[var(--success)]';
+          ageStatus.className = 'text-xs sm:text-sm font-semibold text-[var(--success)]';
           warnBox.classList.add('hidden');
         }
 
-        // Bank calculation using age-eligible months
+        // Age Meter Indicator
+        const agePct = Math.min(100, Math.max(8, (endAge / maxAge) * 100));
+        $('lbl-age-meter').textContent = `Ends at ${endAge.toFixed(1)} / ${maxAge} yrs`;
+        $('bar-age-meter').style.width = `${agePct}%`;
+        $('bar-age-meter').className = `h-full rounded-full transition-all duration-300 ${isCapped ? 'bg-[var(--warning)]' : 'bg-[var(--success)]'}`;
+
+        // Bank calculation
         const bank = calcBank(principal, rate, effMonths);
         $('out-bank-emi').textContent = fmtINR(bank.emi);
         $('out-bank-emi-sub').textContent = `${effMonths} months (${(effMonths / 12).toFixed(1)} yrs) • Ends at age ${endAge.toFixed(1)} yrs`;
@@ -1017,32 +1063,42 @@
         const shortfall = Math.max(0, bank.emi - maxEligibleEmi);
 
         $('lbl-foir-pct').textContent = `${Math.round(foir * 100)}%`;
-        $('elig-combined-lbl').textContent = `Combined Income: ${fmtShort(combinedIncome)}/mo`;
+        $('elig-combined-lbl').textContent = `Income: ${fmtShort(combinedIncome)}/mo`;
         $('elig-max-emi').textContent = `${fmtINR(maxEligibleEmi)}/mo`;
         $('elig-max-loan').textContent = fmtShort(maxEligibleLoan);
         $('elig-req-emi').textContent = `${fmtINR(bank.emi)}/mo`;
+
+        const usedPct = combinedIncome > 0 ? Math.round((bank.emi / combinedIncome) * 100) : 0;
+        const gaugeFill = maxEligibleEmi > 0 ? Math.min(100, Math.round((bank.emi / maxEligibleEmi) * 100)) : 100;
+        $('elig-gauge-lbl').textContent = combinedIncome > 0
+          ? `${usedPct}% of income used (Limit ${Math.round(foir * 100)}%)`
+          : `Enter income to calculate`;
+        $('bar-elig-gauge').style.width = `${combinedIncome > 0 ? gaugeFill : 0}%`;
 
         const eligBanner = $('elig-banner');
         const eligBadge = $('elig-badge');
         const eligHeadline = $('elig-headline');
         if (combinedIncome <= 0) {
-          eligBanner.className = 'p-3.5 rounded-xl bg-[var(--background)] border border-[var(--warning)] space-y-2 fade-in';
-          eligBadge.className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-[var(--warning)] text-white uppercase tracking-wide';
+          eligBanner.className = 'p-4 rounded-xl bg-[var(--surface)] border-2 border-[var(--warning)] space-y-3 fade-in';
+          eligBadge.className = 'text-xs sm:text-sm font-extrabold px-3 py-1 rounded-full bg-[var(--warning)] text-white uppercase tracking-wide';
           eligBadge.textContent = 'Enter Income';
-          eligHeadline.textContent = 'Enter net monthly income to check loan eligibility';
+          eligHeadline.textContent = 'Enter net monthly income to check eligibility';
+          $('bar-elig-gauge').className = 'h-full rounded-full bg-[var(--warning)] transition-all duration-300';
         } else if (isIncomeEligible) {
-          eligBanner.className = 'p-3.5 rounded-xl bg-[var(--background)] border border-[var(--success)] space-y-2 fade-in';
-          eligBadge.className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-[var(--success)] text-white uppercase tracking-wide';
+          eligBanner.className = 'p-4 rounded-xl bg-[var(--surface)] border-2 border-[var(--success)] space-y-3 fade-in';
+          eligBadge.className = 'text-xs sm:text-sm font-extrabold px-3 py-1 rounded-full bg-[var(--success)] text-white uppercase tracking-wide';
           eligBadge.textContent = 'Eligible';
-          eligHeadline.textContent = `Qualified! ${Math.round(foir * 100)}% FOIR covers your ${fmtINR(bank.emi)}/mo EMI`;
+          eligHeadline.textContent = `Qualified! ${Math.round(foir * 100)}% FOIR covers your EMI`;
+          $('bar-elig-gauge').className = 'h-full rounded-full bg-[var(--success)] transition-all duration-300';
         } else {
-          eligBanner.className = 'p-3.5 rounded-xl bg-[var(--background)] border border-[var(--error)] space-y-2 fade-in';
-          eligBadge.className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-[var(--error)] text-white uppercase tracking-wide';
+          eligBanner.className = 'p-4 rounded-xl bg-[var(--surface)] border-2 border-[var(--error)] space-y-3 fade-in';
+          eligBadge.className = 'text-xs sm:text-sm font-extrabold px-3 py-1 rounded-full bg-[var(--error)] text-white uppercase tracking-wide';
           eligBadge.textContent = 'Shortfall';
-          eligHeadline.textContent = `EMI exceeds max eligible by ${fmtINR(shortfall)}/mo (increase down payment or add co-applicant)`;
+          eligHeadline.textContent = `Exceeds max eligible EMI by ${fmtINR(shortfall)}/mo`;
+          $('bar-elig-gauge').className = 'h-full rounded-full bg-[var(--error)] transition-all duration-300';
         }
 
-        // SVG Donut
+        // SVG Donut & Ratio Bar
         const circ = 2 * Math.PI * 68;
         const intFrac = bank.total > 0 ? bank.interest / bank.total : 0;
         const prinLen = circ * (1 - intFrac);
@@ -1051,36 +1107,59 @@
         $('donut-int').setAttribute('stroke-dasharray', `${intLen} ${circ}`);
         $('donut-int').setAttribute('stroke-dashoffset', `${-prinLen}`);
         $('donut-pct').textContent = `${Math.round(intFrac * 100)}%`;
+        $('ratio-prin').style.width = `${Math.round((1 - intFrac) * 100)}%`;
+        $('ratio-int').style.width = `${Math.round(intFrac * 100)}%`;
 
-        // Amortization table (only compute if open)
-        if (state.amortOpen) {
-          let bal = principal;
-          let html = '';
-          const totalYears = Math.ceil(effMonths / 12);
-          let remMonths = effMonths;
-          for (let y = 1; y <= totalYears; y++) {
-            const mThisYear = Math.min(12, remMonths);
-            let yP = 0, yI = 0;
-            for (let m = 0; m < mThisYear; m++) {
-              const iPay = bal * bank.r;
-              const pPay = Math.min(bal, bank.emi - iPay);
-              yI += iPay;
-              yP += pPay;
-              bal = Math.max(0, bal - pPay);
-            }
-            remMonths -= mThisYear;
-            html += `<tr class="border-b border-[var(--border)]">
-              <td class="py-1.5 pr-2 text-left font-semibold">Yr ${y}</td>
-              <td class="py-1.5 px-2 text-[var(--muted-foreground)]">${mThisYear}</td>
-              <td class="py-1.5 px-2 text-[var(--foreground)]">${fmtShort(yP)}</td>
-              <td class="py-1.5 px-2 text-[var(--error)]">${fmtShort(yI)}</td>
-              <td class="py-1.5 pl-2 text-[var(--muted-foreground)]">${fmtShort(bal)}</td>
-            </tr>`;
+        // Yearly Schedule + Milestone Chart
+        let bal = principal;
+        const yearly = [];
+        const totalYears = Math.ceil(effMonths / 12);
+        let remMonths = effMonths;
+        for (let y = 1; y <= totalYears; y++) {
+          const mThisYear = Math.min(12, remMonths);
+          let yP = 0, yI = 0;
+          for (let m = 0; m < mThisYear; m++) {
+            const iPay = bal * bank.r;
+            const pPay = Math.min(bal, bank.emi - iPay);
+            yI += iPay;
+            yP += pPay;
+            bal = Math.max(0, bal - pPay);
           }
-          $('amort-body').innerHTML = html;
+          remMonths -= mThisYear;
+          yearly.push({ y, mThisYear, yP, yI, bal });
         }
 
-        // Halal calculation (uses requested months directly — no bank age restriction)
+        // Render 5-point Milestone Principal vs Interest Chart
+        const indices = totalYears <= 5
+          ? yearly.map((_, idx) => idx)
+          : [0, Math.floor((totalYears - 1) * 0.25), Math.floor((totalYears - 1) * 0.5), Math.floor((totalYears - 1) * 0.75), totalYears - 1];
+        const maxYrTot = Math.max(...indices.map(i => yearly[i].yP + yearly[i].yI), 1);
+        $('milestone-chart').innerHTML = indices.map(i => {
+          const row = yearly[i];
+          const tot = row.yP + row.yI;
+          const pH = Math.max(4, Math.round((row.yP / maxYrTot) * 72));
+          const iH = Math.max(4, Math.round((row.yI / maxYrTot) * 72));
+          return `<div class="flex flex-col items-center gap-1.5">
+            <div class="w-full max-w-[44px] h-[76px] flex flex-col justify-end rounded-lg overflow-hidden bg-[var(--surface)] border border-[var(--border)] p-0.5">
+              <div style="height:${iH}px" class="w-full bg-[var(--chart-2)] rounded-t-sm" title="Interest: ${fmtShort(row.yI)}"></div>
+              <div style="height:${pH}px" class="w-full bg-[var(--chart-1)] rounded-b-sm" title="Principal: ${fmtShort(row.yP)}"></div>
+            </div>
+            <div class="text-xs font-bold text-[var(--foreground)]">Yr ${row.y}</div>
+          </div>`;
+        }).join('');
+
+        // Amortization table (only render rows if open)
+        if (state.amortOpen) {
+          $('amort-body').innerHTML = yearly.map(row => `<tr class="border-b border-[var(--border)]">
+            <td class="py-2 pr-2 text-left font-bold">Yr ${row.y}</td>
+            <td class="py-2 px-2 text-[var(--muted-foreground)]">${row.mThisYear}</td>
+            <td class="py-2 px-2 font-semibold text-[var(--primary)]">${fmtShort(row.yP)}</td>
+            <td class="py-2 px-2 text-[var(--chart-2)]">${fmtShort(row.yI)}</td>
+            <td class="py-2 pl-2 text-[var(--muted-foreground)]">${fmtShort(row.bal)}</td>
+          </tr>`).join('');
+        }
+
+        // Halal calculation
         $('lbl-halal-sync-months').textContent = `${reqMonths} mo (${(reqMonths / 12).toFixed(1)} yrs)`;
         const h = calcHalal(principal, downAmt, reqMonths);
         if (state.halalMode === 'zero') $('lbl-balloon-amt').textContent = fmtShort(h.balloon);
@@ -1111,10 +1190,10 @@
         const pill = $('cmp-savings-pill');
         if (diff >= 0) {
           pill.textContent = `Halal saves ${fmtShort(diff)}`;
-          pill.className = 'text-xs font-bold px-3 py-1.5 rounded-full bg-[var(--background)] border border-[var(--border)] text-[var(--success)] tabular-nums';
+          pill.className = 'text-sm font-extrabold px-3.5 py-1.5 rounded-full bg-[var(--surface)] border border-[var(--border)] text-[var(--success)] tabular-nums';
         } else {
           pill.textContent = `Bank lower by ${fmtShort(-diff)}`;
-          pill.className = 'text-xs font-bold px-3 py-1.5 rounded-full bg-[var(--background)] border border-[var(--border)] text-[var(--warning)] tabular-nums';
+          pill.className = 'text-sm font-extrabold px-3.5 py-1.5 rounded-full bg-[var(--surface)] border border-[var(--border)] text-[var(--warning)] tabular-nums';
         }
 
         const maxTot = Math.max(bankPropTotal, h.totalProp, 1);
@@ -1123,7 +1202,7 @@
         $('bar-fill-bank').style.width = `${Math.max(8, (bankPropTotal / maxTot) * 100)}%`;
         $('bar-fill-halal').style.width = `${Math.max(8, (h.totalProp / maxTot) * 100)}%`;
 
-        // Build pre-filled shareable preview URL (opens exact same mobile screen design)
+        // Pre-filled shareable preview URL
         const baseUrl = window.location.origin && window.location.origin !== 'null'
           ? window.location.origin + window.location.pathname
           : 'https://aazammrrealty.github.io/property-emi-halal-calculator/';
@@ -1147,7 +1226,6 @@
         const shareUrl = `${baseUrl}?${params.toString()}`;
         window._aazamShareUrl = shareUrl;
 
-        // Build complete application & eligibility report for Share & WhatsApp
         const schemeNames = { home: 'SBI Home Loan', maxgain: 'SBI MaxGain OD', lap: 'SBI P-LAP', cre: 'SBI Commercial' };
         const applicantLines = isTwo
           ? [
@@ -1283,7 +1361,6 @@
       document.querySelectorAll('.halal-mode-btn').forEach(b => b.addEventListener('click', () => selectHalalMode(b.dataset.halal)));
 
       $('chk-woman').addEventListener('change', () => selectScheme(state.scheme));
-
       $('chk-single-applicant').addEventListener('change', () => setApplicantMode(!$('chk-single-applicant').checked));
       $('chk-two-applicants').addEventListener('change', () => setApplicantMode($('chk-two-applicants').checked));
 
