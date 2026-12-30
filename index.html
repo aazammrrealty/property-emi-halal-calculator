@@ -89,7 +89,7 @@
           </p>
         </div>
         <img src="logo.png" alt="Aazam MR Realty Logo"
-             class="w-16 h-16 sm:w-20 sm:h-20 rounded-full object-cover border border-[var(--border)] bg-white shrink-0 shadow-sm" />
+             class="w-16 h-16 sm:w-20 sm:h-20 rounded-full object-cover bg-white shrink-0" />
       </div>
 
       <!-- Daily SBI Reference Strip -->
@@ -184,15 +184,15 @@
     <!-- Main Mode Tabs -->
     <nav class="flex gap-1.5 p-1 rounded-2xl bg-[var(--card)] border border-[var(--border)] overflow-x-auto no-scrollbar" role="tablist">
       <button type="button" role="tab" data-tab="bank" aria-selected="true"
-              class="tab-btn flex-1 min-w-[105px] text-xs sm:text-sm font-semibold py-2.5 px-3 rounded-xl whitespace-nowrap bg-[var(--primary)] text-[var(--primary-foreground)] transition">
+              class="tab-btn flex-1 min-w-[105px] text-xs sm:text-sm font-semibold py-2.5 px-3 rounded-xl whitespace-nowrap bg-[var(--primary)] text-white transition">
         SBI Bank EMI
       </button>
       <button type="button" role="tab" data-tab="halal" aria-selected="false"
-              class="tab-btn flex-1 min-w-[125px] text-xs sm:text-sm font-semibold py-2.5 px-3 rounded-xl whitespace-nowrap text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition">
+              class="tab-btn flex-1 min-w-[125px] text-xs sm:text-sm font-semibold py-2.5 px-3 rounded-xl whitespace-nowrap text-[var(--muted-foreground)] transition">
         Halal / Interest-Free
       </button>
       <button type="button" role="tab" data-tab="compare" aria-selected="false"
-              class="tab-btn flex-1 min-w-[100px] text-xs sm:text-sm font-semibold py-2.5 px-3 rounded-xl whitespace-nowrap text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition">
+              class="tab-btn flex-1 min-w-[100px] text-xs sm:text-sm font-semibold py-2.5 px-3 rounded-xl whitespace-nowrap text-[var(--muted-foreground)] transition">
         Compare Both
       </button>
     </nav>
@@ -739,11 +739,6 @@
           </span>
         </a>
       </div>
-
-      <div class="pt-2 border-t border-[var(--border)] text-[11px] text-[var(--muted-foreground)] flex flex-wrap items-center justify-between gap-2">
-        <span><strong class="text-[var(--foreground)]">Save on Mobile:</strong> Chrome/Safari &rarr; <em>Share / Menu</em> &rarr; <strong>Add to Home Screen</strong>.</span>
-        <span class="font-semibold text-[var(--foreground)]">Aazam MR Realty</span>
-      </div>
     </footer>
   </div>
 
@@ -841,7 +836,7 @@
           const active = btn.dataset.tab === tab;
           btn.setAttribute('aria-selected', active ? 'true' : 'false');
           btn.classList.toggle('bg-[var(--primary)]', active);
-          btn.classList.toggle('text-[var(--primary-foreground)]', active);
+          btn.classList.toggle('text-white', active);
           btn.classList.toggle('text-[var(--muted-foreground)]', !active);
         });
         $('panel-bank').classList.toggle('hidden', tab !== 'bank');
