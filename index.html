@@ -83,7 +83,7 @@
     <header class="bg-[var(--card)] border border-[var(--border)] border-t-4 border-t-[var(--primary)] rounded-2xl p-4 sm:p-5 shadow-sm">
       <div class="flex items-center justify-between gap-3">
         <div class="min-w-0 flex-1">
-          <div class="text-xs sm:text-sm font-bold uppercase tracking-wider text-[var(--primary)]">
+          <div class="text-[11px] sm:text-xs font-bold uppercase tracking-[0.015em] sm:tracking-wider text-[var(--primary)] whitespace-nowrap">
             India Real Estate Financing &bull; Aazam MR
           </div>
           <h1 class="text-xl sm:text-2xl font-extrabold mt-0.5 text-[var(--foreground)] leading-tight">
@@ -187,18 +187,18 @@
     </section>
 
     <!-- Main Mode Tabs -->
-    <nav class="flex gap-1.5 p-1.5 rounded-2xl bg-[var(--card)] border border-[var(--border)] overflow-x-auto no-scrollbar shadow-sm" role="tablist">
+    <nav class="grid grid-cols-3 gap-1.5 p-1.5 rounded-2xl bg-[var(--card)] border border-[var(--border)] shadow-sm" role="tablist">
       <button type="button" role="tab" data-tab="bank" aria-selected="true"
-              class="tab-btn flex-1 min-w-[115px] text-sm sm:text-base font-bold py-2.5 px-3 rounded-xl whitespace-nowrap bg-[var(--primary)] text-white transition">
-        SBI Bank EMI
+              class="tab-btn text-center text-sm sm:text-base font-bold py-2.5 px-2 rounded-xl whitespace-nowrap bg-[var(--primary)] text-white transition">
+        Bank EMI
       </button>
       <button type="button" role="tab" data-tab="halal" aria-selected="false"
-              class="tab-btn flex-1 min-w-[135px] text-sm sm:text-base font-bold py-2.5 px-3 rounded-xl whitespace-nowrap text-[var(--muted-foreground)] transition">
-        Halal / Interest-Free
+              class="tab-btn text-center text-sm sm:text-base font-bold py-2.5 px-2 rounded-xl whitespace-nowrap text-[var(--muted-foreground)] transition">
+        Halal
       </button>
       <button type="button" role="tab" data-tab="compare" aria-selected="false"
-              class="tab-btn flex-1 min-w-[110px] text-sm sm:text-base font-bold py-2.5 px-3 rounded-xl whitespace-nowrap text-[var(--muted-foreground)] transition">
-        Compare Both
+              class="tab-btn text-center text-sm sm:text-base font-bold py-2.5 px-2 rounded-xl whitespace-nowrap text-[var(--muted-foreground)] transition">
+        Both
       </button>
     </nav>
 
@@ -329,7 +329,7 @@
           </div>
         </div>
 
-        <!-- Single Applicant Income Box -->
+        <!-- Single Applicant Income & CIBIL Box -->
         <div id="single-income-wrap" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 fade-in">
           <div class="space-y-1.5">
             <div class="flex items-center justify-between text-sm">
@@ -344,14 +344,26 @@
             </div>
           </div>
 
-          <div class="p-3.5 rounded-xl bg-[var(--surface)] border border-[var(--border)] flex flex-col justify-center space-y-1.5 text-sm">
-            <div class="flex items-center justify-between">
-              <span class="text-[var(--muted-foreground)]">Applicant Age:</span>
-              <span id="lbl-single-age-sync" class="font-mono font-bold text-[var(--foreground)] tabular-nums">35 yrs</span>
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-sm">
+              <label for="inp-cibil-1" class="font-bold text-[var(--foreground)]">CIBIL Score</label>
+              <span id="lbl-cibil-1-tier" class="font-bold text-[var(--success)] tabular-nums">760 &bull; Excellent</span>
             </div>
-            <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2 bg-[var(--surface)] border border-[var(--border)] rounded-xl px-3.5 py-2.5 focus-within:border-[var(--primary)]">
+              <input id="inp-cibil-1" type="number" min="300" max="900" step="5" value="760"
+                     class="w-full bg-transparent text-base sm:text-lg font-mono font-bold text-[var(--foreground)] outline-none tabular-nums" />
+              <span class="text-sm font-bold text-[var(--muted-foreground)]">/ 900</span>
+            </div>
+          </div>
+
+          <div class="sm:col-span-2 p-3 rounded-xl bg-[var(--surface)] border border-[var(--border)] flex flex-wrap items-center justify-between gap-2 text-sm">
+            <div>
+              <span class="text-[var(--muted-foreground)]">Applicant Age:</span>
+              <span id="lbl-single-age-sync" class="font-mono font-bold text-[var(--foreground)] tabular-nums ml-1">35 yrs</span>
+            </div>
+            <div>
               <span class="text-[var(--muted-foreground)]">Allowed EMI Ratio (FOIR):</span>
-              <span id="lbl-foir-pct" class="font-mono font-bold text-[var(--primary)] tabular-nums">55%</span>
+              <span id="lbl-foir-pct" class="font-mono font-bold text-[var(--primary)] tabular-nums ml-1">55%</span>
             </div>
           </div>
         </div>
@@ -372,12 +384,20 @@
                        class="w-full bg-transparent text-base font-mono font-bold text-[var(--foreground)] outline-none tabular-nums" />
               </div>
             </div>
-            <div class="space-y-1">
-              <label for="inp-p1-age" class="text-sm font-semibold text-[var(--foreground)]">Person 1 Age (yrs)</label>
-              <div class="flex items-center gap-1.5 bg-[var(--card)] border border-[var(--border)] rounded-xl px-3 py-2 focus-within:border-[var(--primary)]">
-                <input id="inp-p1-age" type="number" min="18" max="69" step="1" value="35"
-                       class="w-full bg-transparent text-base font-mono font-bold text-[var(--foreground)] outline-none tabular-nums" />
-                <span class="text-sm font-bold text-[var(--muted-foreground)]">yrs</span>
+            <div class="grid grid-cols-2 gap-2">
+              <div class="space-y-1">
+                <label for="inp-p1-age" class="text-sm font-semibold text-[var(--foreground)]">Age (yrs)</label>
+                <div class="flex items-center gap-1 bg-[var(--card)] border border-[var(--border)] rounded-xl px-2.5 py-2 focus-within:border-[var(--primary)]">
+                  <input id="inp-p1-age" type="number" min="18" max="69" step="1" value="35"
+                         class="w-full bg-transparent text-base font-mono font-bold text-[var(--foreground)] outline-none tabular-nums" />
+                </div>
+              </div>
+              <div class="space-y-1">
+                <label for="inp-p1-cibil" class="text-sm font-semibold text-[var(--foreground)]">CIBIL</label>
+                <div class="flex items-center gap-1 bg-[var(--card)] border border-[var(--border)] rounded-xl px-2.5 py-2 focus-within:border-[var(--primary)]">
+                  <input id="inp-p1-cibil" type="number" min="300" max="900" step="5" value="760"
+                         class="w-full bg-transparent text-base font-mono font-bold text-[var(--foreground)] outline-none tabular-nums" />
+                </div>
               </div>
             </div>
           </div>
@@ -396,18 +416,26 @@
                        class="w-full bg-transparent text-base font-mono font-bold text-[var(--foreground)] outline-none tabular-nums" />
               </div>
             </div>
-            <div class="space-y-1">
-              <label for="inp-p2-age" class="text-sm font-semibold text-[var(--foreground)]">Person 2 Age (yrs)</label>
-              <div class="flex items-center gap-1.5 bg-[var(--card)] border border-[var(--border)] rounded-xl px-3 py-2 focus-within:border-[var(--primary)]">
-                <input id="inp-p2-age" type="number" min="18" max="69" step="1" value="32"
-                       class="w-full bg-transparent text-base font-mono font-bold text-[var(--foreground)] outline-none tabular-nums" />
-                <span class="text-sm font-bold text-[var(--muted-foreground)]">yrs</span>
+            <div class="grid grid-cols-2 gap-2">
+              <div class="space-y-1">
+                <label for="inp-p2-age" class="text-sm font-semibold text-[var(--foreground)]">Age (yrs)</label>
+                <div class="flex items-center gap-1 bg-[var(--card)] border border-[var(--border)] rounded-xl px-2.5 py-2 focus-within:border-[var(--primary)]">
+                  <input id="inp-p2-age" type="number" min="18" max="69" step="1" value="32"
+                         class="w-full bg-transparent text-base font-mono font-bold text-[var(--foreground)] outline-none tabular-nums" />
+                </div>
+              </div>
+              <div class="space-y-1">
+                <label for="inp-p2-cibil" class="text-sm font-semibold text-[var(--foreground)]">CIBIL</label>
+                <div class="flex items-center gap-1 bg-[var(--card)] border border-[var(--border)] rounded-xl px-2.5 py-2 focus-within:border-[var(--primary)]">
+                  <input id="inp-p2-cibil" type="number" min="300" max="900" step="5" value="750"
+                         class="w-full bg-transparent text-base font-mono font-bold text-[var(--foreground)] outline-none tabular-nums" />
+                </div>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Live Income & EMI Eligibility Indicator Banner -->
+        <!-- Live Income, CIBIL & EMI Eligibility Indicator Banner -->
         <div id="elig-banner" class="p-4 rounded-xl bg-[var(--surface)] border-2 border-[var(--success)] space-y-3 fade-in">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2.5">
@@ -415,7 +443,7 @@
                 Eligible
               </span>
               <span id="elig-headline" class="text-sm sm:text-base font-bold text-[var(--foreground)]">
-                Qualified! 55% FOIR covers your EMI
+                Qualified! 55% FOIR &bull; Strong CIBIL
               </span>
             </div>
             <span id="elig-combined-lbl" class="text-sm font-mono font-bold text-[var(--foreground)] tabular-nums">
@@ -434,18 +462,22 @@
             </div>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-2 border-t border-[var(--border)] text-sm">
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 border-t border-[var(--border)] text-sm">
             <div>
-              <span class="text-[var(--muted-foreground)]">Max Eligible EMI:</span>
-              <span id="elig-max-emi" class="font-mono font-bold text-[var(--foreground)] tabular-nums ml-1">₹82,500/mo</span>
+              <span class="text-[var(--muted-foreground)] block text-xs">Max Eligible EMI</span>
+              <span id="elig-max-emi" class="font-mono font-bold text-[var(--foreground)] tabular-nums">₹82,500/mo</span>
             </div>
             <div>
-              <span class="text-[var(--muted-foreground)]">Max Eligible Loan:</span>
-              <span id="elig-max-loan" class="font-mono font-bold text-[var(--primary)] tabular-nums ml-1">₹98.64 L</span>
+              <span class="text-[var(--muted-foreground)] block text-xs">Max Eligible Loan</span>
+              <span id="elig-max-loan" class="font-mono font-bold text-[var(--primary)] tabular-nums">₹98.64 L</span>
             </div>
             <div>
-              <span class="text-[var(--muted-foreground)]">Required EMI:</span>
-              <span id="elig-req-emi" class="font-mono font-bold text-[var(--foreground)] tabular-nums ml-1">₹66,915/mo</span>
+              <span class="text-[var(--muted-foreground)] block text-xs">Required EMI</span>
+              <span id="elig-req-emi" class="font-mono font-bold text-[var(--foreground)] tabular-nums">₹66,915/mo</span>
+            </div>
+            <div>
+              <span class="text-[var(--muted-foreground)] block text-xs">CIBIL Status</span>
+              <span id="elig-cibil-lbl" class="font-mono font-bold text-[var(--success)] tabular-nums">760 (Excellent)</span>
             </div>
           </div>
         </div>
@@ -977,9 +1009,11 @@
         if (twoPersons) {
           $('inp-p1-income').value = $('inp-income-1').value;
           $('inp-p1-age').value = $('inp-buyer-age').value;
+          $('inp-p1-cibil').value = $('inp-cibil-1').value;
         } else {
           $('inp-income-1').value = $('inp-p1-income').value;
           $('inp-buyer-age').value = $('inp-p1-age').value;
+          $('inp-cibil-1').value = $('inp-p1-cibil').value;
           $('rng-buyer-age').value = Math.min(68, Math.max(18, parseInt($('inp-p1-age').value) || 35));
         }
         recalc();
@@ -1002,6 +1036,23 @@
         const inc1 = Math.max(0, parseFloat(isTwo ? $('inp-p1-income').value : $('inp-income-1').value) || 0);
         const inc2 = isTwo ? Math.max(0, parseFloat($('inp-p2-income').value) || 0) : 0;
         const combinedIncome = inc1 + inc2;
+
+        const cibil1 = Math.min(900, Math.max(300, parseInt(isTwo ? $('inp-p1-cibil').value : $('inp-cibil-1').value) || 760));
+        const cibil2 = isTwo ? Math.min(900, Math.max(300, parseInt($('inp-p2-cibil').value) || 750)) : cibil1;
+        const effCibil = isTwo ? Math.min(cibil1, cibil2) : cibil1;
+
+        const cibilMeta = (s) => {
+          if (s >= 750) return { label: 'Excellent', cls: 'text-[var(--success)]', adj: 0 };
+          if (s >= 700) return { label: 'Good', cls: 'text-[var(--success)]', adj: 0 };
+          if (s >= 650) return { label: 'Fair', cls: 'text-[var(--warning)]', adj: -0.05 };
+          return { label: 'Low', cls: 'text-[var(--error)]', adj: -0.10 };
+        };
+        const c1Info = cibilMeta(cibil1);
+        const effCInfo = cibilMeta(effCibil);
+        $('lbl-cibil-1-tier').textContent = `${cibil1} • ${c1Info.label}`;
+        $('lbl-cibil-1-tier').className = `font-bold tabular-nums ${c1Info.cls}`;
+        $('elig-cibil-lbl').textContent = `${effCibil} (${effCInfo.label})`;
+        $('elig-cibil-lbl').className = `font-mono font-bold tabular-nums ${effCInfo.cls}`;
 
         $('lbl-income-1-short').textContent = `${fmtShort(inc1)}/mo`;
         $('lbl-p1-income-short').textContent = `${fmtShort(inc1)}/mo`;
@@ -1053,13 +1104,16 @@
         $('out-bank-int').textContent = fmtShort(bank.interest);
         $('out-bank-tot').textContent = fmtShort(bank.total);
 
-        // Net Monthly Income Eligibility (SBI FOIR: 50% <= 50k, 55% <= 1.5L, 60% > 1.5L)
-        const foir = combinedIncome <= 50000 ? 0.50 : combinedIncome <= 150000 ? 0.55 : 0.60;
+        // Net Monthly Income + CIBIL Eligibility (SBI FOIR adjusted by CIBIL)
+        const baseFoir = combinedIncome <= 50000 ? 0.50 : combinedIncome <= 150000 ? 0.55 : 0.60;
+        const foir = Math.max(0.40, baseFoir + effCInfo.adj);
         const maxEligibleEmi = combinedIncome * foir;
         const maxEligibleLoan = bank.r === 0
           ? maxEligibleEmi * bank.n
           : maxEligibleEmi * (Math.pow(1 + bank.r, bank.n) - 1) / (bank.r * Math.pow(1 + bank.r, bank.n));
+        const isCibilOk = effCibil >= 650;
         const isIncomeEligible = combinedIncome > 0 && bank.emi <= maxEligibleEmi;
+        const isFullyEligible = isCibilOk && isIncomeEligible;
         const shortfall = Math.max(0, bank.emi - maxEligibleEmi);
 
         $('lbl-foir-pct').textContent = `${Math.round(foir * 100)}%`;
@@ -1084,11 +1138,17 @@
           eligBadge.textContent = 'Enter Income';
           eligHeadline.textContent = 'Enter net monthly income to check eligibility';
           $('bar-elig-gauge').className = 'h-full rounded-full bg-[var(--warning)] transition-all duration-300';
+        } else if (!isCibilOk) {
+          eligBanner.className = 'p-4 rounded-xl bg-[var(--surface)] border-2 border-[var(--error)] space-y-3 fade-in';
+          eligBadge.className = 'text-xs sm:text-sm font-extrabold px-3 py-1 rounded-full bg-[var(--error)] text-white uppercase tracking-wide';
+          eligBadge.textContent = 'Low CIBIL';
+          eligHeadline.textContent = `CIBIL ${effCibil} (<650) — bank approval unlikely; try Halal plan`;
+          $('bar-elig-gauge').className = 'h-full rounded-full bg-[var(--error)] transition-all duration-300';
         } else if (isIncomeEligible) {
           eligBanner.className = 'p-4 rounded-xl bg-[var(--surface)] border-2 border-[var(--success)] space-y-3 fade-in';
           eligBadge.className = 'text-xs sm:text-sm font-extrabold px-3 py-1 rounded-full bg-[var(--success)] text-white uppercase tracking-wide';
           eligBadge.textContent = 'Eligible';
-          eligHeadline.textContent = `Qualified! ${Math.round(foir * 100)}% FOIR covers your EMI`;
+          eligHeadline.textContent = `Qualified! ${Math.round(foir * 100)}% FOIR • CIBIL ${effCibil} (${effCInfo.label})`;
           $('bar-elig-gauge').className = 'h-full rounded-full bg-[var(--success)] transition-all duration-300';
         } else {
           eligBanner.className = 'p-4 rounded-xl bg-[var(--surface)] border-2 border-[var(--error)] space-y-3 fade-in';
@@ -1136,7 +1196,6 @@
         const maxYrTot = Math.max(...indices.map(i => yearly[i].yP + yearly[i].yI), 1);
         $('milestone-chart').innerHTML = indices.map(i => {
           const row = yearly[i];
-          const tot = row.yP + row.yI;
           const pH = Math.max(4, Math.round((row.yP / maxYrTot) * 72));
           const iH = Math.max(4, Math.round((row.yI / maxYrTot) * 72));
           return `<div class="flex flex-col items-center gap-1.5">
@@ -1217,11 +1276,13 @@
           hm: state.halalMode,
           mode: isTwo ? 'joint' : 'single',
           i1: String(Math.round(inc1)),
-          a1: String(age1)
+          a1: String(age1),
+          c1: String(cibil1)
         });
         if (isTwo) {
           params.set('i2', String(Math.round(inc2)));
           params.set('a2', String(age2));
+          params.set('c2', String(cibil2));
         }
         const shareUrl = `${baseUrl}?${params.toString()}`;
         window._aazamShareUrl = shareUrl;
@@ -1230,20 +1291,22 @@
         const applicantLines = isTwo
           ? [
               `Applicant: Joint (2 Persons)`,
-              `• Person 1: Age ${age1} yrs | Net Income ${fmtINR(inc1)}/mo`,
-              `• Person 2: Age ${age2} yrs | Net Income ${fmtINR(inc2)}/mo`,
+              `• Person 1: Age ${age1} yrs | CIBIL ${cibil1} | Net Income ${fmtINR(inc1)}/mo`,
+              `• Person 2: Age ${age2} yrs | CIBIL ${cibil2} | Net Income ${fmtINR(inc2)}/mo`,
               `• Combined Net Income: ${fmtINR(combinedIncome)}/mo`
             ]
           : [
               `Applicant: Single`,
-              `• Age: ${age1} yrs | Net Income: ${fmtINR(inc1)}/mo`
+              `• Age: ${age1} yrs | CIBIL: ${cibil1} (${c1Info.label}) | Net Income: ${fmtINR(inc1)}/mo`
             ];
 
         const eligStatusText = combinedIncome <= 0
           ? 'Income not entered'
-          : isIncomeEligible
-            ? `ELIGIBLE (Within ${Math.round(foir * 100)}% FOIR limit)`
-            : `SHORTFALL by ${fmtINR(shortfall)}/mo`;
+          : !isCibilOk
+            ? `NOT ELIGIBLE (Low CIBIL ${effCibil} < 650)`
+            : isFullyEligible
+              ? `ELIGIBLE (Within ${Math.round(foir * 100)}% FOIR & CIBIL ${effCibil})`
+              : `SHORTFALL by ${fmtINR(shortfall)}/mo`;
 
         lastApplicationReport = [
           `*AAZAM MR REALTY — EMI & ELIGIBILITY*`,
@@ -1289,6 +1352,7 @@
         }
         const isJoint = q.get('mode') === 'joint';
         if (q.has('i1')) { setVal('inp-income-1', q.get('i1')); setVal('inp-p1-income', q.get('i1')); }
+        if (q.has('c1')) { setVal('inp-cibil-1', q.get('c1')); setVal('inp-p1-cibil', q.get('c1')); }
         if (q.has('a1')) {
           setVal('inp-buyer-age', q.get('a1'));
           setVal('rng-buyer-age', Math.min(68, Math.max(18, parseInt(q.get('a1')) || 35)));
@@ -1297,6 +1361,7 @@
         if (isJoint) {
           if (q.has('i2')) setVal('inp-p2-income', q.get('i2'));
           if (q.has('a2')) setVal('inp-p2-age', q.get('a2'));
+          if (q.has('c2')) setVal('inp-p2-cibil', q.get('c2'));
         }
         setApplicantMode(isJoint);
         if (q.has('hm')) selectHalalMode(q.get('hm'));
@@ -1383,7 +1448,7 @@
       pair('inp-tenure-months', 'rng-tenure-months');
       pair('inp-buyer-age', 'rng-buyer-age');
 
-      ['inp-income-1', 'inp-p1-income', 'inp-p2-income', 'inp-p2-age',
+      ['inp-income-1', 'inp-cibil-1', 'inp-p1-income', 'inp-p1-cibil', 'inp-p2-income', 'inp-p2-age', 'inp-p2-cibil',
        'inp-balloon-pct', 'inp-mura-markup', 'inp-mush-rent'].forEach(id => $(id).addEventListener('input', recalc));
 
       $('inp-p1-age').addEventListener('input', () => {
